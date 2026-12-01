@@ -207,7 +207,8 @@ Existing commands keep working; new ones in **bold**.
 | symgraph-node | **`node <symbol>`** | — | `symbol::handle_node` |
 | symgraph-definition | **`definition <symbol>`** | `--context-lines` | `symbol::handle_definition` |
 | symgraph-references | **`references <symbol>`** | — | `symbol::handle_references` |
-| symgraph-file | **`file <path>`** | — | `file::handle_file` |
+| symgraph-file | **`file <path>`** | `--members` | `file::handle_file` |
+| symgraph-grep | **`grep <pattern>`** | `--path --symbol --file --qualified-name --literal --ignore-case --context --limit --offset` | `grep::handle_grep` |
 | symgraph-hierarchy | **`hierarchy <symbol>`** | — | `hierarchy::handle_hierarchy` |
 | symgraph-path | **`path <from> <to>`** | — | `path::handle_path` |
 | symgraph-unused | **`unused`** | — | `unused::handle_unused` |

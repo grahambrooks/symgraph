@@ -49,8 +49,9 @@ Add new: Edit `src/extraction/languages.rs`
 - `symgraph-callers {symbol}`: Who calls this?
 - `symgraph-callees {symbol}`: What does this call?
 - `symgraph-impact {symbol}`: What breaks if changed?
-- `symgraph-definition {symbol, context_lines?}`: View source
-- `symgraph-file {path}`: List symbols in file
+- `symgraph-definition {symbol, context_lines?}`: View source (as written, docs included)
+- `symgraph-file {path, members?}`: File outline, one line per declaration
+- `symgraph-grep {pattern, path?, symbol?, literal?, context?}`: Text search grouped by declaration
 - `symgraph-references {symbol}`: All usages
 - `symgraph-node {symbol}`: Symbol metadata
 - `symgraph-status`: Index health

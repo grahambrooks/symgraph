@@ -9,6 +9,7 @@
 mod commands;
 mod db_utils;
 pub mod export;
+pub mod hook;
 pub mod tools;
 
 pub use commands::*;

@@ -233,6 +233,8 @@ fn every_cli_command_emits_valid_json() {
         &["hierarchy", "Engine"],
         &["implementations", "Engine"],
         &["file", "src/engine.rs"],
+        &["grep", "helper"],
+        &["grep", "self", "--symbol", "run"],
         &["path", "run", "helper"],
         &["unused"],
         &["impact", "Engine"],

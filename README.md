@@ -156,10 +156,12 @@ symgraph callers <symbol>             # Who calls this symbol
 symgraph callees <symbol>             # What this symbol calls
 symgraph references <symbol>          # All references to a symbol
 symgraph node <symbol>                # Detailed symbol info
-symgraph definition <symbol>          # Source of a symbol [--context-lines N]
+symgraph definition <symbol>          # Source of a symbol, docs included [--context-lines N]
 symgraph hierarchy <symbol>           # Parent/child (contains) hierarchy
 symgraph implementations <symbol>     # Interface/trait implementations
-symgraph file <path>                  # Symbols defined in a file
+symgraph file <path>                  # Outline: declarations, one line each [--members]
+symgraph grep <pattern>               # Text search, hits grouped by declaration [--path P] [--symbol S] [--literal] [--context N]
+symgraph hook pre-read                # Claude Code hook: outline instead of a whole large code file (see below)
 symgraph path <from> <to>             # Call path(s) between two symbols
 symgraph unused [--ignore-test-callers]  # Dead code (no incoming references)
 
@@ -239,8 +241,9 @@ and what the first pass did. `SYMGRAPH_AUTO_INDEX=0` turns both off.
 | `symgraph-callees`    | Find all callees of a symbol                      |
 | `symgraph-impact`     | Impact + inbound coupling breakdown (contract/model/intrusive) |
 | `symgraph-node`       | Get detailed symbol information                   |
-| `symgraph-definition` | Get the full source code of a symbol with context |
-| `symgraph-file`       | List all symbols defined in a specific file       |
+| `symgraph-definition` | A symbol's source as written, docs included, under a one-line header |
+| `symgraph-file`       | A file's outline: declarations, one line each, in source order |
+| `symgraph-grep`       | Text search; each hit grouped under the declaration holding it |
 | `symgraph-references` | Find all references to a symbol                   |
 | `symgraph-reindex`    | Trigger incremental reindexing of changed files   |
 | `symgraph-status`     | Get index statistics                              |
@@ -451,6 +454,33 @@ symgraph serve --port 8080
 ```
 
 Then point your MCP client at `http://localhost:8080/mcp`.
+
+### Claude Code: outline before a whole large file
+
+`symgraph hook pre-read` is a `PreToolUse` hook on Claude Code's `Read`. When
+the agent reads a code file of 300 lines or more whole (no `offset`/`limit`),
+the hook denies the read and gives the file's outline as the reason. The
+agent then reads the declaration it needs by its span, or calls
+`symgraph-definition` / `symgraph-grep`. A read with `offset` or `limit`
+always passes, so `limit: <lines>` reads a file whole on purpose.
+
+The hook fails open. Small files, non-code files, files outside an existing
+index, files changed since they were indexed, and any error all let the read
+through. It never builds an index. `SYMGRAPH_PRE_READ_LINES` sets the
+threshold. Add it to `~/.claude/settings.json`:
+
+```json
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Read",
+        "hooks": [{ "type": "command", "command": "symgraph hook pre-read 2>/dev/null || true", "timeout": 10 }]
+      }
+    ]
+  }
+}
+```
 
 ### Environment Variables
 

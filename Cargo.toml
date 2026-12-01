@@ -76,6 +76,7 @@ rayon = "1.12"
 
 # Utilities
 ignore = "0.4"
+regex = "1"
 sha2 = "0.11"
 hex = "0.4"
 tracing = "0.1"

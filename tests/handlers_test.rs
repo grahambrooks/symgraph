@@ -198,6 +198,7 @@ fn file_lists_symbols_by_forward_slash_path() {
     let (_dir, db) = fixture();
     let req = FileRequest {
         path: "src/engine.rs".to_string(),
+        members: None,
         format: None,
         root: None,
     };
@@ -207,10 +208,31 @@ fn file_lists_symbols_by_forward_slash_path() {
 }
 
 #[test]
+fn grep_groups_hits_under_their_declaration() {
+    let (dir, db) = fixture();
+    let root = dir.path().display().to_string();
+    let req = symgraph::mcp::GrepRequest {
+        pattern: "fn quick_pass".to_string(),
+        ..Default::default()
+    };
+    let out = handlers::grep::handle_grep(&db, &root, &req).unwrap();
+    assert!(out.contains("src/engine.rs"), "output was:\n{out}");
+    assert!(out.contains("`quick_pass`"), "output was:\n{out}");
+    let json = symgraph::mcp::GrepRequest {
+        pattern: "quick_pass".to_string(),
+        format: Some("json".into()),
+        ..Default::default()
+    };
+    let v = parse(&handlers::grep::handle_grep(&db, &root, &json).unwrap());
+    assert!(v["page"]["total"].as_u64().unwrap() >= 1);
+}
+
+#[test]
 fn file_rejects_a_traversal_path() {
     let (_dir, db) = fixture();
     let req = FileRequest {
         path: "../../etc/passwd".to_string(),
+        members: None,
         format: None,
         root: None,
     };

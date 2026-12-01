@@ -1666,6 +1666,7 @@ dependencies = [
  "indicatif",
  "ra_ap_syntax",
  "rayon",
+ "regex",
  "rmcp",
  "rusqlite",
  "schemars",
