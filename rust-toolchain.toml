@@ -1,4 +1,4 @@
 [toolchain]
 # Keep `channel` identical to `rust-version` in Cargo.toml; CI fails if they drift.
-channel = "1.100.0"
+channel = "1.100.1"
 components = ["rustfmt", "clippy"]
