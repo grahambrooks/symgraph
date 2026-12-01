@@ -12,6 +12,7 @@
 
 pub mod constants;
 pub mod format;
+pub mod grep;
 
 use std::fs;
 
@@ -269,7 +270,7 @@ pub struct DefinitionResult {
     pub end_line: u32,
     pub language: String,
     pub signature: Option<String>,
-    /// The definition's source lines, joined.
+    /// The definition's source lines, joined, with its leading docs and attributes.
     pub code: String,
     pub resolution: Resolution,
     #[serde(skip)]
@@ -278,46 +279,61 @@ pub struct DefinitionResult {
     after: Vec<String>,
     #[serde(skip)]
     before_start: usize,
-    #[serde(skip)]
-    def_start: usize,
-    #[serde(skip)]
-    after_start: usize,
+    /// The line `code` starts on: `start_line`, or earlier when the definition
+    /// has doc comments or attributes directly above it.
+    pub code_start_line: usize,
 }
 
+/// The markdown is the code as written under a one-line header: no signature
+/// line (the code's first line is the signature) and no line-number gutter
+/// (the header's span gives every line's number). Context lines, when asked
+/// for, are set off by marker lines.
 impl Render for DefinitionResult {
     fn to_markdown(&self) -> String {
         let mut out = format!(
-            "## {} `{}`\n\n**File:** {}:{}-{}\n**Language:** {}\n\n",
-            self.kind, self.symbol, self.file, self.start_line, self.end_line, self.language
+            "{} `{}` — {}:{}-{}\n```{}\n",
+            self.kind, self.symbol, self.file, self.code_start_line, self.end_line, self.language
         );
-        if let Some(ref sig) = self.signature {
-            out.push_str(&format!("**Signature:** `{}`\n\n", sig));
-        }
-        out.push_str("```");
-        out.push_str(&self.language);
-        if self.before.is_empty() {
-            out.push('\n');
-        } else {
-            out.push_str("\n// ... context before\n");
-            for (i, line) in self.before.iter().enumerate() {
-                out.push_str(&format!("{:4} │ {}\n", self.before_start + i, line));
+        if !self.before.is_empty() {
+            out.push_str(&format!("// ... context from line {}\n", self.before_start));
+            for line in &self.before {
+                out.push_str(line);
+                out.push('\n');
             }
             out.push_str("// --- definition starts ---\n");
         }
-        for (i, line) in self.code.lines().enumerate() {
-            out.push_str(&format!("{:4} │ {}\n", self.def_start + i, line));
-        }
+        out.push_str(&self.code);
+        out.push('\n');
         if !self.after.is_empty() {
             out.push_str("// --- definition ends ---\n");
-            for (i, line) in self.after.iter().enumerate() {
-                out.push_str(&format!("{:4} │ {}\n", self.after_start + i, line));
+            for line in &self.after {
+                out.push_str(line);
+                out.push('\n');
             }
-            out.push_str("// ... context after\n");
+            out.push_str("// ... context ends\n");
         }
         out.push_str("```\n");
         out.push_str(&self.resolution.note());
         out
     }
+}
+
+/// The first line of the comments and attributes directly above line `start`
+/// (0-based), so a definition carries its docs: `///`, `//`, `/** … */`,
+/// `#[…]`, `@Decorator`, `# comment`. A blank line ends them.
+fn leading_docs_start(lines: &[&str], start: usize) -> usize {
+    let mut first = start;
+    while first > 0 {
+        let t = lines[first - 1].trim_start();
+        let is_doc = ["//", "/*", "*", "#[", "#![", "@", "# "]
+            .iter()
+            .any(|p| t.starts_with(p));
+        if !is_doc || t.starts_with("//!") {
+            break;
+        }
+        first -= 1;
+    }
+    first
 }
 
 pub fn definition(
@@ -348,6 +364,7 @@ pub fn definition(
             node.start_line, node.end_line
         ));
     }
+    let start = leading_docs_start(&lines, start);
 
     let ctx_start = start.saturating_sub(context_lines);
     let ctx_end = (end + context_lines).min(lines.len());
@@ -368,8 +385,7 @@ pub fn definition(
             .collect(),
         after: lines[end..ctx_end].iter().map(|s| s.to_string()).collect(),
         before_start: ctx_start + 1,
-        def_start: start + 1,
-        after_start: end + 1,
+        code_start_line: start + 1,
     }))
 }
 
@@ -628,57 +644,88 @@ pub fn callees(
 #[derive(Serialize)]
 pub struct FileSymbols {
     pub file: String,
+    /// Every symbol the index holds for the file, members included.
     pub count: usize,
+    /// Members (fields, parameters, imports, …) left out of `symbols`.
+    pub members_hidden: usize,
+    /// The symbols listed, in source order.
     pub symbols: Vec<Node>,
 }
 
 impl Render for FileSymbols {
     fn to_markdown(&self) -> String {
-        if self.symbols.is_empty() {
+        if self.count == 0 {
             return format!(
                 "No symbols found in '{}'. File may not be indexed.",
                 self.file
             );
         }
-        let mut out = format!("## Symbols in `{}`\n\n", self.file);
-        out.push_str(&format!("Found {} symbols:\n\n", self.count));
-
-        let mut by_kind: std::collections::HashMap<String, Vec<&Node>> =
-            std::collections::HashMap::new();
-        for node in &self.symbols {
-            by_kind
-                .entry(node.kind.as_str().to_string())
-                .or_default()
-                .push(node);
-        }
-        let mut kinds: Vec<_> = by_kind.keys().cloned().collect();
-        kinds.sort();
-        for kind in kinds {
-            let nodes = &by_kind[&kind];
-            out.push_str(&format!("### {} ({}):\n\n", kind, nodes.len()));
-            for node in nodes {
-                out.push_str(&format!(
-                    "- `{}` (lines {}-{})",
-                    node.name, node.start_line, node.end_line
-                ));
-                if let Some(ref sig) = node.signature {
-                    out.push_str(&format!(" - `{}`", sig));
-                }
-                out.push('\n');
-            }
-            out.push('\n');
-        }
-        out
+        outline(&self.file, &self.symbols, self.members_hidden)
     }
 }
 
-pub fn file_symbols(db: &Database, path: &str) -> Result<FileSymbols, String> {
+/// Kinds that are parts of a declaration rather than declarations: listed by
+/// `file` only when asked for `members`.
+fn is_member(kind: crate::types::NodeKind) -> bool {
+    use crate::types::NodeKind as K;
+    matches!(
+        kind,
+        K::Field
+            | K::EnumMember
+            | K::Property
+            | K::Variable
+            | K::Parameter
+            | K::Import
+            | K::Export
+            | K::File
+    )
+}
+
+/// A file's symbols, one line each in source order, indented under the
+/// declaration that holds them: `  12-40 fn name`.
+pub fn outline(file: &str, symbols: &[Node], hidden: usize) -> String {
+    let mut out = format!("{file}: {} symbols\n", symbols.len());
+    // Ends of the declarations currently open, for indentation.
+    let mut open: Vec<u32> = Vec::new();
+    for node in symbols {
+        while open.last().is_some_and(|&end| node.start_line > end) {
+            open.pop();
+        }
+        out.push_str(&"  ".repeat(open.len()));
+        out.push_str(&format!(
+            "{}-{} {} {}\n",
+            node.start_line,
+            node.end_line,
+            node.kind.as_str(),
+            node.name
+        ));
+        if node.end_line > node.start_line {
+            open.push(node.end_line);
+        }
+    }
+    if hidden > 0 {
+        out.push_str(&format!(
+            "({hidden} members not shown; pass members=true)\n"
+        ));
+    }
+    out
+}
+
+/// The file's symbols in source order; members (fields, parameters, …) only
+/// when `members` is set.
+pub fn file_symbols(db: &Database, path: &str, members: bool) -> Result<FileSymbols, String> {
     let normalized = format::normalize_path(path);
     let path = validate_relative(&normalized).map_err(|e| e.to_string())?;
-    let symbols = db.get_nodes_by_file(path).map_err(|e| e.to_string())?;
+    let mut symbols = db.get_nodes_by_file(path).map_err(|e| e.to_string())?;
+    let count = symbols.len();
+    if !members {
+        symbols.retain(|n| !is_member(n.kind));
+    }
+    symbols.sort_by_key(|n| (n.start_line, std::cmp::Reverse(n.end_line)));
     Ok(FileSymbols {
         file: path.to_string(),
-        count: symbols.len(),
+        count,
+        members_hidden: count - symbols.len(),
         symbols,
     })
 }
@@ -1051,6 +1098,86 @@ pub fn call_paths(db: &Database, from: &str, to: &str) -> Result<CallPaths, Stri
 mod tests {
     use super::*;
     use crate::types::{Edge, EdgeKind, FileRecord, Language, NodeKind, Visibility};
+
+    #[test]
+    fn test_leading_docs_start_takes_docs_and_attributes_up_to_a_blank_line() {
+        let lines = [
+            "use x;",
+            "",
+            "/// Docs.",
+            "#[inline]",
+            "pub fn f() {}",
+            "//! module doc",
+            "fn g() {}",
+        ];
+        assert_eq!(leading_docs_start(&lines, 4), 2);
+        assert_eq!(
+            leading_docs_start(&lines, 6),
+            6,
+            "an inner doc is not the item's"
+        );
+        assert_eq!(leading_docs_start(&lines, 0), 0);
+    }
+
+    #[test]
+    fn test_outline_is_one_line_per_symbol_indented_by_containment() {
+        let mk = |kind, name: &str, a, b| Node {
+            id: 0,
+            kind,
+            name: name.into(),
+            qualified_name: None,
+            file_path: "src/a.rs".into(),
+            start_line: a,
+            end_line: b,
+            start_column: 0,
+            end_column: 0,
+            signature: None,
+            visibility: Visibility::Public,
+            docstring: None,
+            is_async: false,
+            is_static: false,
+            is_exported: false,
+            is_test: false,
+            is_generated: false,
+            language: Language::Rust,
+        };
+        let symbols = [
+            mk(NodeKind::Trait, "T", 1, 6),
+            mk(NodeKind::Method, "m", 2, 4),
+            mk(NodeKind::Function, "f", 8, 9),
+        ];
+        assert_eq!(
+            outline("src/a.rs", &symbols, 2),
+            "src/a.rs: 3 symbols\n1-6 trait T\n  2-4 method m\n8-9 function f\n(2 members not shown; pass members=true)\n"
+        );
+    }
+
+    #[test]
+    fn test_definition_markdown_is_code_as_written_under_one_header() {
+        let r = DefinitionResult {
+            symbol: "f".into(),
+            kind: "function".into(),
+            file: "src/a.rs".into(),
+            start_line: 3,
+            end_line: 3,
+            language: "rust".into(),
+            signature: Some("pub fn f()".into()),
+            code: "/// Docs.\npub fn f() {}".into(),
+            resolution: Resolution {
+                candidates: 1,
+                ambiguous: false,
+                alternatives: vec![],
+            },
+            before: vec![],
+            after: vec![],
+            before_start: 2,
+            code_start_line: 2,
+        };
+        assert_eq!(
+            r.to_markdown(),
+            "function `f` — src/a.rs:2-3\n```rust\n/// Docs.\npub fn f() {}\n```\n"
+        );
+    }
 
     fn db_with(files: &[&str]) -> Database {
         let db = Database::in_memory().unwrap();

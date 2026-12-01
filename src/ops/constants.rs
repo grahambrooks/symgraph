@@ -9,8 +9,10 @@ pub const DEFAULT_GRAPH_LIMIT: u32 = 20;
 /// Default maximum number of context nodes
 pub const DEFAULT_CONTEXT_MAX_NODES: u32 = 20;
 
-/// Default number of context lines before/after a definition
-pub const DEFAULT_CONTEXT_LINES: u32 = 3;
+/// Default number of context lines before/after a definition. None: a
+/// definition already carries its doc comments and attributes, and context
+/// lines cost an agent tokens it rarely uses.
+pub const DEFAULT_CONTEXT_LINES: u32 = 0;
 
 /// Default impact analysis depth
 pub const DEFAULT_IMPACT_DEPTH: u32 = 2;

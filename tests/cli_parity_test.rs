@@ -42,7 +42,9 @@ fn indexed() -> (TempDir, String) {
     // the fixture is one. Identity and hooks are set locally to keep the test
     // independent of the developer's git configuration.
     let git = |args: &[&str]| {
-        Command::new("git")
+        // Without the repository variables a hook exports, or `git init`
+        // here would re-initialize the repository the tests run in.
+        symgraph::git::git_command()
             .args(args)
             .current_dir(dir.path())
             .output()
@@ -233,6 +235,8 @@ fn every_cli_command_emits_valid_json() {
         &["hierarchy", "Engine"],
         &["implementations", "Engine"],
         &["file", "src/engine.rs"],
+        &["grep", "helper"],
+        &["grep", "self", "--symbol", "run"],
         &["path", "run", "helper"],
         &["unused"],
         &["impact", "Engine"],

@@ -10,6 +10,7 @@
 //! - symgraph-status: Get index statistics
 //! - symgraph-definition: Get source code of a symbol
 //! - symgraph-file: List all symbols in a file
+//! - symgraph-grep: Text search, hits grouped by the declaration holding them
 //! - symgraph-references: Find all references to a symbol
 //! - symgraph-reindex: Trigger incremental reindexing
 //! - symgraph-hierarchy: Get class/module hierarchy
@@ -229,7 +230,7 @@ impl SymgraphHandler {
     /// Get the full source code definition of a symbol
     #[tool(
         name = "symgraph-definition",
-        description = "Get the full source code of a symbol. Returns the complete definition with surrounding context lines."
+        description = "Get the full source code of a symbol: the definition as written, with its doc comments and attributes, under a one-line header giving its file and line span. Pass context_lines for surrounding lines."
     )]
     async fn symgraph_definition(
         &self,
@@ -237,6 +238,21 @@ impl SymgraphHandler {
     ) -> Result<String, String> {
         self.blocking_db(req.root.clone(), move |db, project_root| {
             handlers::symbol::handle_definition(db, project_root, &req)
+        })
+        .await
+    }
+
+    /// Text search grouped by the declaration holding each hit
+    #[tool(
+        name = "symgraph-grep",
+        description = "Search indexed files for a pattern (regex, or literal) and get each hit grouped under the declaration holding it — kind, name and line span (context lines on request). Use instead of grep -n followed by sed -n: the span says what to read next. Narrow with path (file or directory) or symbol (search one definition)."
+    )]
+    async fn symgraph_grep(
+        &self,
+        Parameters(req): Parameters<GrepRequest>,
+    ) -> Result<String, String> {
+        self.blocking_db(req.root.clone(), move |db, project_root| {
+            handlers::grep::handle_grep(db, project_root, &req)
         })
         .await
     }
@@ -587,6 +603,7 @@ impl ServerHandler for SymgraphHandler {
             Use symgraph-context to build task-focused context, symgraph-search for quick lookups, \
             symgraph-callers/callees/impact for understanding code relationships, \
             symgraph-definition to view source code, symgraph-file to list symbols in a file, \
+            symgraph-grep to search text with each hit placed in its declaration (instead of grep -n then sed -n), \
             symgraph-references for all usages of a symbol, symgraph-hierarchy for class/module structure, \
             symgraph-path to find call paths between functions, symgraph-unused to find dead code, \
             symgraph-implementations to find interface/trait implementations, \

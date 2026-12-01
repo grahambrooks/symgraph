@@ -6,9 +6,11 @@
 //! - search: Search for symbols
 //! - context: Build AI context for tasks
 
+pub mod agent;
 mod commands;
 mod db_utils;
 pub mod export;
+pub mod hook;
 pub mod tools;
 
 pub use commands::*;

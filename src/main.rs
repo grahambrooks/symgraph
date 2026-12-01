@@ -92,7 +92,8 @@ const GROUPS: &[Group] = &[
             Command { name: "definition", args: "<SYMBOL> [--context-lines N]", help: "Source of SYMBOL" },
             Command { name: "hierarchy", args: "<SYMBOL>", help: "Parent/child (contains) hierarchy" },
             Command { name: "implementations", args: "<SYMBOL>", help: "Implementations of an interface/trait" },
-            Command { name: "file", args: "<PATH>", help: "List symbols defined in a file" },
+            Command { name: "file", args: "<PATH> [--members]", help: "Outline of a file: its declarations, one line each" },
+            Command { name: "grep", args: "<PATTERN> [--path P] [--symbol S] [--literal] [--ignore-case] [--context N] [--limit N] [--offset N]", help: "Text search, hits grouped by the declaration holding them" },
             Command { name: "path", args: "<FROM> <TO>", help: "Call path(s) from FROM to TO" },
             Command { name: "unused", args: "[--limit N] [--offset N] [--ignore-test-callers]", help: "Symbols with no incoming references (dead code)" },
         ],
@@ -119,6 +120,8 @@ const GROUPS: &[Group] = &[
     Group {
         title: "TOOLING",
         commands: &[
+            Command { name: "agent", args: "<install|uninstall|status> [--user] [--claude] [--cursor] [--codex] [--no-hook] [-C DIR] [--dry-run] [--yes]", help: "Wire symgraph into Claude Code, Cursor or Codex: MCP server, skill, hook" },
+            Command { name: "hook", args: "pre-read", help: "Claude Code PreToolUse hook: answer a whole-file Read of a large code file with its outline" },
             Command { name: "completions", args: "<bash|zsh|fish>", help: "Print a shell completion script" },
             Command { name: "man", args: "", help: "Print a roff man page for symgraph" },
             Command { name: "help", args: "", help: "Show this help" },
@@ -202,6 +205,12 @@ fn setup_logging(log_file: Option<&std::path::Path>) {
 
 fn main() -> Result<()> {
     let args: Vec<String> = env::args().collect();
+    // Hooks run on every tool call they guard, so they skip everything else:
+    // no telemetry span, no tracing, no index refresh.
+    if args.get(1).is_some_and(|a| a == "hook") {
+        run_hook(&args);
+        return Ok(());
+    }
     // Telemetry (src/telemetry.rs): off unless the environment or the user
     // config file names a collector. The MCP server exports off its request
     // path; a CLI command exports its one span at exit.
@@ -210,6 +219,27 @@ fn main() -> Result<()> {
     let result = run(args);
     symgraph::telemetry::finish_command(if result.is_ok() { 0 } else { 1 });
     result
+}
+
+/// `symgraph hook <name>`. A hook must never block the tool it guards:
+/// whatever happens it prints a decision or nothing, and exits 0.
+fn run_hook(args: &[String]) {
+    match positional(args, 2) {
+        Some("pre-read") => {
+            let mut input = String::new();
+            if std::io::Read::read_to_string(&mut std::io::stdin(), &mut input).is_ok()
+                && let Some(out) = symgraph::cli::hook::pre_read(&input)
+            {
+                println!("{out}");
+            }
+        }
+        _ => {
+            eprintln!(
+                "Usage: {BIN} hook pre-read   (Claude Code PreToolUse hook on Read; JSON on stdin)"
+            );
+            std::process::exit(2);
+        }
+    }
 }
 
 /// Exit with `code`, recording it on the command's span first.
@@ -420,8 +450,31 @@ fn run(mut args: Vec<String>) -> Result<()> {
             )?;
         }
         "file" => {
-            if let Some(f) = need(&args, 2, "file <path>") {
-                tools::file(".", &f, format)?;
+            if let Some(f) = need(&args, 2, "file <path> [--members]") {
+                tools::file(".", &f, has_flag(&args, "--members"), format)?;
+            }
+        }
+        "grep" => {
+            if let Some(pattern) = need(
+                &args,
+                2,
+                "grep <pattern> [--path P] [--symbol S] [--literal] [--ignore-case] [--context N]",
+            ) {
+                let req = symgraph::mcp::GrepRequest {
+                    pattern,
+                    literal: Some(has_flag(&args, "--literal")),
+                    ignore_case: Some(has_flag(&args, "--ignore-case") || has_flag(&args, "-i")),
+                    path: flag_value(&args, "--path"),
+                    symbol: flag_value(&args, "--symbol"),
+                    file: flag_value(&args, "--file"),
+                    qualified_name: flag_value(&args, "--qualified-name"),
+                    context: flag_u32(&args, "--context"),
+                    limit: flag_u32(&args, "--limit"),
+                    offset: flag_u32(&args, "--offset"),
+                    format: None,
+                    root: None,
+                };
+                tools::grep(".", req, format)?;
             }
         }
         "path" => match (positional(&args, 2), positional(&args, 3)) {
@@ -534,6 +587,14 @@ fn run(mut args: Vec<String>) -> Result<()> {
         }
 
         // ---- tooling ----
+        "agent" => {
+            let options =
+                symgraph::cli::agent::parse(&args[2..], matches!(format, OutputFormat::Json))?;
+            let code = symgraph::cli::agent::run(&options)?;
+            if code != 0 {
+                exit(code);
+            }
+        }
         "completions" => match positional(&args, 2) {
             Some(shell) => print_completions(shell)?,
             None => {

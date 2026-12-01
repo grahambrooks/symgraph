@@ -24,6 +24,32 @@ pub const GIT_TIMEOUT: Duration = Duration::from_secs(30);
 /// How often the wait loop checks whether git has exited.
 const POLL_INTERVAL: Duration = Duration::from_millis(20);
 
+/// Variables that point git at a repository other than the one in its
+/// working directory. Git sets several for hooks, and a user may export them.
+/// symgraph always means the repository at the path it passes, so no git it
+/// spawns may inherit them: under a pre-push hook in a worktree, an inherited
+/// absolute `GIT_DIR` made a test fixture's `git init` turn the real
+/// repository bare.
+pub const REPO_ENV: &[&str] = &[
+    "GIT_DIR",
+    "GIT_WORK_TREE",
+    "GIT_INDEX_FILE",
+    "GIT_COMMON_DIR",
+    "GIT_OBJECT_DIRECTORY",
+    "GIT_ALTERNATE_OBJECT_DIRECTORIES",
+    "GIT_NAMESPACE",
+    "GIT_PREFIX",
+];
+
+/// `git`, with the [`REPO_ENV`] variables removed from its environment.
+pub fn git_command() -> Command {
+    let mut command = Command::new("git");
+    for var in REPO_ENV {
+        command.env_remove(var);
+    }
+    command
+}
+
 /// A finished git invocation. Mirrors the parts of `std::process::Output` the
 /// callers actually use.
 pub struct GitOutput {
@@ -50,7 +76,7 @@ where
     I: IntoIterator<Item = S>,
     S: AsRef<std::ffi::OsStr>,
 {
-    let mut command = Command::new("git");
+    let mut command = git_command();
     command
         .arg("-c")
         .arg("core.quotePath=false")
@@ -110,6 +136,19 @@ fn drain<R: Read + Send + 'static>(pipe: Option<R>) -> mpsc::Receiver<Vec<u8>> {
 mod tests {
     use super::*;
     use std::path::PathBuf;
+
+    #[test]
+    fn git_command_drops_every_repository_variable() {
+        let command = git_command();
+        let removed: Vec<_> = command
+            .get_envs()
+            .filter(|(_, value)| value.is_none())
+            .map(|(key, _)| key.to_string_lossy().into_owned())
+            .collect();
+        for var in REPO_ENV {
+            assert!(removed.iter().any(|k| k == var), "{var} is inherited");
+        }
+    }
 
     fn cwd() -> PathBuf {
         std::env::current_dir().unwrap()

@@ -8,6 +8,7 @@ pub mod dispatch_sites;
 pub mod file;
 pub mod god_struct;
 pub mod graph;
+pub mod grep;
 pub mod hierarchy;
 pub mod implementations;
 pub mod module_graph;

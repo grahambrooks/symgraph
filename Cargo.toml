@@ -6,7 +6,7 @@ edition = "2024"
 # from dependencies is tree-sitter 0.27 / tree-sitter-language 0.1.8 (1.99.0).
 # The `msrv` CI job builds against exactly this toolchain, so the number is
 # checked rather than asserted.
-rust-version = "1.100.0"
+rust-version = "1.100.1"
 description = "Semantic code intelligence library and MCP server - build knowledge graphs of codebases"
 license = "MIT"
 authors = ["Graham Brooks"]
@@ -67,6 +67,8 @@ rusqlite = { version = "0.43", features = ["bundled"], optional = true }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 toml = "1"
+# Edits Codex's config.toml in place, keeping its comments and layout (agent install).
+toml_edit = "0.25"
 
 # Error handling
 anyhow = "1"
@@ -76,6 +78,9 @@ rayon = "1.12"
 
 # Utilities
 ignore = "0.4"
+regex = "1"
+# Diffs of what `agent install` would change.
+similar = "3.2"
 sha2 = "0.11"
 hex = "0.4"
 tracing = "0.1"

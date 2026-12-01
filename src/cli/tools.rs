@@ -11,8 +11,8 @@ use crate::db::Database;
 use crate::mcp::handlers;
 use crate::mcp::{
     BlameRequest, ChurnRequest, ContextRequest, DefinitionRequest, DiffImpactRequest,
-    DispatchSitesRequest, FileRequest, GodStructRequest, ImpactRequest, ModuleGraphRequest,
-    PathRequest, ReindexRequest, SearchRequest, SymbolRequest, UnusedRequest,
+    DispatchSitesRequest, FileRequest, GodStructRequest, GrepRequest, ImpactRequest,
+    ModuleGraphRequest, PathRequest, ReindexRequest, SearchRequest, SymbolRequest, UnusedRequest,
 };
 
 use super::commands::OutputFormat;
@@ -223,14 +223,27 @@ pub fn unused(
     ))
 }
 
-pub fn file(path: &str, file_path: &str, fmt: OutputFormat) -> Result<()> {
+pub fn file(path: &str, file_path: &str, members: bool, fmt: OutputFormat) -> Result<()> {
     let (_root, db) = query_context(path)?;
     emit(handlers::file::handle_file(
         &db,
         &FileRequest {
             path: file_path.to_string(),
+            members: Some(members),
             format: fmt.request_format(),
             root: None,
+        },
+    ))
+}
+
+pub fn grep(path: &str, req: GrepRequest, fmt: OutputFormat) -> Result<()> {
+    let (root, db) = query_context(path)?;
+    emit(handlers::grep::handle_grep(
+        &db,
+        &root,
+        &GrepRequest {
+            format: fmt.request_format(),
+            ..req
         },
     ))
 }

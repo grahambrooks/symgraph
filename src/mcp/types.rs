@@ -101,6 +101,11 @@ pub struct ImpactRequest {
 pub struct FileRequest {
     #[schemars(description = "File path relative to project root (e.g., 'src/main.rs')")]
     pub path: String,
+    #[serde(default)]
+    #[schemars(
+        description = "Also list members: fields, enum members, properties, variables, parameters, imports (default: declarations only)"
+    )]
+    pub members: Option<bool>,
     #[schemars(description = "Output format: 'markdown' (default) or 'json'")]
     pub format: Option<String>,
     #[serde(default)]
@@ -121,7 +126,9 @@ pub struct DefinitionRequest {
         description = "Disambiguate: only consider the definition with this qualified name"
     )]
     pub qualified_name: Option<String>,
-    #[schemars(description = "Number of context lines before/after (default: 3)")]
+    #[schemars(
+        description = "Context lines before/after the definition (default: 0; its doc comments and attributes are always included)"
+    )]
     pub context_lines: Option<u32>,
     #[schemars(description = "Output format: 'markdown' (default) or 'json'")]
     pub format: Option<String>,
@@ -130,6 +137,59 @@ pub struct DefinitionRequest {
         description = "Optional: the repository to query, as an absolute path or a path relative to the server root (e.g. `emx`). Defaults to the server root; a file path inside a repo resolves to the git root above it."
     )]
     pub root: Option<String>,
+}
+
+/// Request for the grep tool: a text search grouped by declaration.
+#[derive(Debug, Default, Deserialize, schemars::JsonSchema)]
+pub struct GrepRequest {
+    #[schemars(description = "Regular expression to search for (Rust regex syntax)")]
+    pub pattern: String,
+    #[serde(default)]
+    #[schemars(description = "Match `pattern` as plain text, not a regular expression")]
+    pub literal: Option<bool>,
+    #[serde(default)]
+    #[schemars(description = "Case-insensitive match")]
+    pub ignore_case: Option<bool>,
+    #[serde(default)]
+    #[schemars(
+        description = "Only indexed files at or under this repo-relative path (a file or directory)"
+    )]
+    pub path: Option<String>,
+    #[serde(default)]
+    #[schemars(description = "Only inside this symbol's definition")]
+    pub symbol: Option<String>,
+    #[serde(default)]
+    #[schemars(description = "With `symbol`: only consider its definition in this file")]
+    pub file: Option<String>,
+    #[serde(default)]
+    #[schemars(
+        description = "With `symbol`: only consider the definition with this qualified name"
+    )]
+    pub qualified_name: Option<String>,
+    #[serde(default)]
+    #[schemars(
+        description = "Lines of context either side of a hit, kept inside its declaration (default 0, max 10)"
+    )]
+    pub context: Option<u32>,
+    #[serde(default)]
+    #[schemars(description = "Max hits to show (default 50, max 1000)")]
+    pub limit: Option<u32>,
+    #[serde(default)]
+    #[schemars(description = "Skip this many hits — use with limit to page")]
+    pub offset: Option<u32>,
+    #[schemars(description = "Output format: 'markdown' (default) or 'json'")]
+    pub format: Option<String>,
+    #[serde(default)]
+    #[schemars(
+        description = "Optional: the repository to query, as an absolute path or a path relative to the server root (e.g. `emx`). Defaults to the server root; a file path inside a repo resolves to the git root above it."
+    )]
+    pub root: Option<String>,
+}
+
+impl GrepRequest {
+    pub fn hint(&self) -> SymbolHint {
+        symbol_hint(&self.file, &self.qualified_name)
+    }
 }
 
 /// Request carrying only an output format (for parameterless tools like unused).

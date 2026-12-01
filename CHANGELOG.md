@@ -9,7 +9,51 @@ is that several tools answered in a way that read as complete and exact when it
 was neither; they now say what they know and what they do not. Plus the
 release-pipeline follow-ups to the release-kit v2 adoption in 2026.9.2.
 
+### Changed (agent context cost; breaking for JSON consumers of `definition` and `file`)
+
+Measured over a month of Claude Code transcripts (context-ledger's `ctxl --code`),
+fetching a declaration through `definition` cost 64% more than the `grep -n` +
+`sed -n` reads it would replace, mostly in output format.
+
+- **`definition` returns the code as written** under one header line
+  (`kind \`name\` — file:a-b`): no signature line (the code's first line is it),
+  no line-number gutter, and its doc comments and attributes included. Context
+  lines default to 0 (was 3). JSON adds `code_start_line`. A short function
+  went from 1001 bytes to 597 (514 raw).
+- **`file` is an outline**: one line per declaration in source order,
+  indented under the declaration holding it (`12-40 function name`). Fields,
+  parameters, variables, imports and enum members appear only with `members`
+  (`--members`); JSON adds `members_hidden`. A 755-line file's outline went
+  from 5.7 KB to 1.8 KB.
+
 ### Added
+
+- **`symgraph-grep` / `symgraph grep <pattern>`**: a text search over the indexed
+  files whose hits come back grouped under the declaration holding them (kind,
+  name, line span), so the next step is an exact read. Regex or `literal`,
+  `ignore_case`, narrowed by `path` or to one `symbol`'s definition; `context`
+  lines (default 0) stay inside the declaration; paged with `limit`/`offset`.
+- **`symgraph hook pre-read`**: a Claude Code `PreToolUse` hook on `Read`. A
+  whole-file read of a code file of 300+ lines (`SYMGRAPH_PRE_READ_LINES`) is
+  denied with the file's outline as the reason; any read with `offset` or
+  `limit` passes. It fails open — no index, a file changed since it was
+  indexed, or any error lets the read through — and never builds an index.
+- **`symgraph agent install | uninstall | status`**, ported from colab's
+  `agent` command so the two install alike. It wires symgraph into Claude
+  Code (MCP server, the pre-read hook, the skill), Cursor (MCP server, a rule)
+  and Codex (MCP server, a managed `AGENTS.md` block), for one project or
+  with `--user` for all of them. It shows the change as diffs and asks once
+  (`--yes` to skip; no terminal and no `--yes` writes nothing and exits 2),
+  changes only what it owns, and uninstalls exactly that. `status` also warns
+  when the first `symgraph` on `PATH` is not the binary just built.
+- The skill covers `grep` and the `file` outline.
+
+### Fixed
+
+- **A spawned git no longer inherits `GIT_DIR` and its relatives.** Under a
+  pre-push hook in a worktree, the export test fixture's `git init`
+  re-initialized the real repository as bare. `symgraph export` run from a
+  hook had the same exposure.
 
 - **Telemetry: OpenTelemetry traces of symgraph's own use**, to habit or any
   OTLP/HTTP collector. One span per CLI command (subcommand, flag names, exit
