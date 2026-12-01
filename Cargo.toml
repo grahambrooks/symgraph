@@ -42,7 +42,7 @@ schemars = "1.2"
 # Rust is parsed by rust-analyzer's parser: pure Rust, lossless, and it reads
 # macro-heavy code tree-sitter-rust gave errors on. Its 0.0.x releases are
 # weekly and may break the API, so a bump is a reviewed change, not a refresh.
-ra_ap_syntax = "0.0.364"
+ra_ap_syntax = "0.0.369"
 
 # Tree-sitter for parsing every other language
 tree-sitter = "0.27"
