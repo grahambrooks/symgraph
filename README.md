@@ -330,7 +330,44 @@ Re-run `symgraph index` after significant code changes, or use the `symgraph-rei
 
 ### Step 2: Configure Your AI Tool
 
-#### Claude Code
+#### One command: `symgraph agent install`
+
+```bash
+symgraph agent install --user     # every project: MCP server, skill, pre-read hook
+symgraph agent install            # this project only (.mcp.json, .claude/, .cursor/, AGENTS.md)
+symgraph agent status [--user]    # what is installed, and which symgraph agents will run
+symgraph agent uninstall [--user] # remove exactly what install wrote
+```
+
+It wires symgraph into each agent it finds (Claude Code, Cursor, Codex), or
+the ones you name with `--claude`, `--cursor` or `--codex`:
+
+| Agent | Project scope | `--user` |
+|---|---|---|
+| Claude Code | `.mcp.json`, the pre-read hook in `.claude/settings.json`, the skill in `.claude/skills/symgraph/` | `claude mcp add --scope user`, the hook in `~/.claude/settings.json`, the skill in `~/.claude/skills/` |
+| Cursor | `.cursor/mcp.json`, `.cursor/rules/symgraph.mdc` | `~/.cursor/mcp.json` |
+| Codex | `~/.codex/config.toml`, a managed block in `AGENTS.md` | `~/.codex/config.toml`, `~/.codex/AGENTS.md` |
+
+What it writes and when:
+
+- **It asks before writing.** In a terminal it shows every change as a
+  diff and asks once. `--yes` applies without asking. Without a terminal and
+  without `--yes`, it shows the diff, writes nothing and exits 2.
+  `--dry-run` only shows.
+- **Reruns are safe.** It only changes what differs. A rerun after an
+  upgrade refreshes the skill and otherwise changes nothing.
+- **It leaves the rest alone.** Other hooks, MCP servers, keys and text are
+  untouched; `AGENTS.md` changes only inside its `symgraph` block.
+  `~/.claude.json` is changed only through `claude mcp`. A file that does not
+  parse is reported, never overwritten. `--no-hook` leaves the hook out.
+- **It checks which binary runs.** Hooks and MCP entries name `symgraph`, so
+  an older binary earlier on `PATH` (a leftover Homebrew install, say) would
+  run instead of the one you just built; `install` and `status` warn when that
+  happens.
+- **Restart running sessions** afterwards: they keep the MCP server they
+  started with.
+
+#### Claude Code by hand
 
 Register symgraph as an MCP server for your project:
 
@@ -467,7 +504,7 @@ always passes, so `limit: <lines>` reads a file whole on purpose.
 The hook fails open. Small files, non-code files, files outside an existing
 index, files changed since they were indexed, and any error all let the read
 through. It never builds an index. `SYMGRAPH_PRE_READ_LINES` sets the
-threshold. Add it to `~/.claude/settings.json`:
+threshold. `symgraph agent install` adds it; by hand, in `~/.claude/settings.json`:
 
 ```json
 {

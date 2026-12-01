@@ -50,8 +50,15 @@ Index health:
 | `search <query> [--semantic] [--limit N]` | Symbol by name; `--semantic` searches identifier fragments and docstrings instead, and is better for a description than a name |
 | `context <task...> [--limit N]` | Entry points and code for a free-text task |
 | `node <symbol>` | One symbol's metadata |
-| `definition <symbol> [--context-lines N]` | Its source |
-| `file <path>` | Everything defined in a file (repo-relative, forward slashes) |
+| `definition <symbol> [--context-lines N]` | Its source as written, doc comments included |
+| `file <path> [--members]` | A file's outline: one line per declaration (`start-end kind name`), repo-relative path |
+| `grep <pattern> [--path P] [--symbol S] [--literal] [--context N]` | Text search with each hit under the declaration holding it, and that declaration's span |
+
+**Instead of `grep -n` then `sed -n`:** `symgraph grep` (MCP: `symgraph-grep`)
+finds the text and names the declaration and line span around each hit, so
+the next read is exact: `definition` for the whole declaration, or a ranged
+read (offset = start, limit = end − start + 1) for part of it. For a large
+file, read its `file` outline before reading any of it.
 
 ### Relationships
 

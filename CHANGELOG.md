@@ -38,6 +38,22 @@ fetching a declaration through `definition` cost 64% more than the `grep -n` +
   denied with the file's outline as the reason; any read with `offset` or
   `limit` passes. It fails open — no index, a file changed since it was
   indexed, or any error lets the read through — and never builds an index.
+- **`symgraph agent install | uninstall | status`**, ported from colab's
+  `agent` command so the two install alike. It wires symgraph into Claude
+  Code (MCP server, the pre-read hook, the skill), Cursor (MCP server, a rule)
+  and Codex (MCP server, a managed `AGENTS.md` block), for one project or
+  with `--user` for all of them. It shows the change as diffs and asks once
+  (`--yes` to skip; no terminal and no `--yes` writes nothing and exits 2),
+  changes only what it owns, and uninstalls exactly that. `status` also warns
+  when the first `symgraph` on `PATH` is not the binary just built.
+- The skill covers `grep` and the `file` outline.
+
+### Fixed
+
+- **A spawned git no longer inherits `GIT_DIR` and its relatives.** Under a
+  pre-push hook in a worktree, the export test fixture's `git init`
+  re-initialized the real repository as bare. `symgraph export` run from a
+  hook had the same exposure.
 
 - **Telemetry: OpenTelemetry traces of symgraph's own use**, to habit or any
   OTLP/HTTP collector. One span per CLI command (subcommand, flag names, exit

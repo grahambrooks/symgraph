@@ -120,6 +120,7 @@ const GROUPS: &[Group] = &[
     Group {
         title: "TOOLING",
         commands: &[
+            Command { name: "agent", args: "<install|uninstall|status> [--user] [--claude] [--cursor] [--codex] [--no-hook] [-C DIR] [--dry-run] [--yes]", help: "Wire symgraph into Claude Code, Cursor or Codex: MCP server, skill, hook" },
             Command { name: "hook", args: "pre-read", help: "Claude Code PreToolUse hook: answer a whole-file Read of a large code file with its outline" },
             Command { name: "completions", args: "<bash|zsh|fish>", help: "Print a shell completion script" },
             Command { name: "man", args: "", help: "Print a roff man page for symgraph" },
@@ -586,6 +587,14 @@ fn run(mut args: Vec<String>) -> Result<()> {
         }
 
         // ---- tooling ----
+        "agent" => {
+            let options =
+                symgraph::cli::agent::parse(&args[2..], matches!(format, OutputFormat::Json))?;
+            let code = symgraph::cli::agent::run(&options)?;
+            if code != 0 {
+                exit(code);
+            }
+        }
         "completions" => match positional(&args, 2) {
             Some(shell) => print_completions(shell)?,
             None => {

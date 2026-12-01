@@ -67,6 +67,8 @@ rusqlite = { version = "0.43", features = ["bundled"], optional = true }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 toml = "1"
+# Edits Codex's config.toml in place, keeping its comments and layout (agent install).
+toml_edit = "0.25"
 
 # Error handling
 anyhow = "1"
@@ -77,6 +79,8 @@ rayon = "1.12"
 # Utilities
 ignore = "0.4"
 regex = "1"
+# Diffs of what `agent install` would change.
+similar = "3.2"
 sha2 = "0.11"
 hex = "0.4"
 tracing = "0.1"
