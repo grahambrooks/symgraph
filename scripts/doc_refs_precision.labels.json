@@ -1,0 +1,1878 @@
+{
+"symgraph|docs/review-2026-09-20.md|60|db.semantic_search": {
+"label": "right",
+"drawn_for": "strata"
+},
+"symgraph|docs/cli-mcp-parity.md|201|search::handle_search": {
+"label": "right",
+"drawn_for": "strata"
+},
+"symgraph|docs/review-2026-09-20.md|164|handle_blame": {
+"label": "right",
+"drawn_for": "strata"
+},
+"symgraph|README.md|365|install": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"symgraph|README.md|644|mcp": {
+"label": "right",
+"drawn_for": "strata"
+},
+"symgraph|docs/adr/0002-tiered-reference-resolution.md|21|resolve_phase": {
+"label": "right",
+"drawn_for": "strata"
+},
+"symgraph|docs/cli-mcp-parity.md|17|reindex": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"symgraph|docs/review-2026-09-20.md|77|Page": {
+"label": "right",
+"drawn_for": "strata"
+},
+"symgraph|docs/adr/0001-storage-engine.md|115|Struct": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"symgraph|README.md|589|endpoint": {
+"label": "right",
+"drawn_for": "strata"
+},
+"symgraph|docs/review-2026-09-20.md|443|get_edge_endpoints": {
+"label": "right",
+"drawn_for": "strata"
+},
+"symgraph|docs/cli-mcp-parity.md|217|blame::handle_blame": {
+"label": "right",
+"drawn_for": "strata"
+},
+"symgraph|CHANGELOG.md|72|Extractor::extract_file_as": {
+"label": "right",
+"drawn_for": "strata"
+},
+"symgraph|docs/review-2026-09-20.md|340|Database::health": {
+"label": "right",
+"drawn_for": "strata"
+},
+"symgraph|docs/review-2026-09-20.md|104|Database::find_implementations": {
+"label": "right",
+"drawn_for": "strata"
+},
+"symgraph|docs/review-2026-09-20.md|146|SymgraphHandler::new_shared": {
+"label": "right",
+"drawn_for": "strata"
+},
+"symgraph|docs/review-2026-09-20.md|302|Database::resolve_symbol": {
+"label": "right",
+"drawn_for": "strata"
+},
+"symgraph|docs/cli-mcp-parity.md|127|SymgraphHandler::symgraph_callers": {
+"label": "right",
+"drawn_for": "strata"
+},
+"symgraph|CONTRIBUTING.md|46|Language::from_extension": {
+"label": "right",
+"drawn_for": "strata"
+},
+"symgraph|docs/review-2026-09-20.md|212|install.ps1": {
+"label": "right",
+"drawn_for": "strata"
+},
+"symgraph|docs/review-2026-09-20.md|147|mcp/mod.rs:109": {
+"label": "right",
+"drawn_for": "strata"
+},
+"symgraph|CHANGELOG.md|342|Cargo.toml": {
+"label": "right",
+"drawn_for": "strata"
+},
+"symgraph|docs/adr/0001-storage-engine.md|160|graph/mod.rs": {
+"label": "right",
+"drawn_for": "strata"
+},
+"symgraph|docs/review-2026-09-20.md|218|install.sh": {
+"label": "right",
+"drawn_for": "strata"
+},
+"symgraph|README.md|379|.mcp.json": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"symgraph|AGENTS.md|79|handlers/mod.rs": {
+"label": "right",
+"drawn_for": "strata"
+},
+"symgraph|docs/review-2026-09-20.md|245|db/mod.rs:315": {
+"label": "right",
+"drawn_for": "strata"
+},
+"symgraph|docs/review-2026-09-20.md|223|.mcp.json": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"symgraph|docs/review-2026-09-20.md|221|install.sh": {
+"label": "right",
+"drawn_for": "strata"
+},
+"symgraph|docs/review-2026-09-20.md|89|lib.rs": {
+"label": "right",
+"drawn_for": "strata"
+},
+"symgraph|CHANGELOG.md|293|docs/adr/0001-storage-engine.md": {
+"label": "right",
+"drawn_for": "strata"
+},
+"symgraph|README.md|562|service.version": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"symgraph|CHANGELOG.md|223|serde_json::json!": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"symgraph|docs/review-2026-09-20.md|162|Command::output()": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"symgraph|docs/review-2026-09-20.md|361|sys.argv": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"symgraph|docs/review-2026-09-20.md|147|Arc::new(AtomicBool::new(false))": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"symgraph|docs/review-2026-09-20.md|82|stats.errors": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"symgraph|docs/review-2026-09-20.md|220|sys.argv": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"symgraph|docs/review-2026-09-20.md|217|lipo": {
+"label": "not-stale",
+"drawn_for": "strata"
+},
+"symgraph|.claude/skills/symgraph/SKILL.md|10|jq": {
+"label": "not-stale",
+"drawn_for": "strata"
+},
+"symgraph|docs/review-2026-09-20.md|241|with_db": {
+"label": "stale",
+"drawn_for": "strata"
+},
+"symgraph|docs/cli-mcp-parity.md|242|jq": {
+"label": "not-stale",
+"drawn_for": "strata"
+},
+"symgraph|docs/adr/0001-storage-engine.md|195|redb": {
+"label": "not-stale",
+"drawn_for": "strata"
+},
+"symgraph|docs/review-2026-09-20.md|337|isError": {
+"label": "not-stale",
+"drawn_for": "strata"
+},
+"symgraph|docs/cli-mcp-parity.md|152|CliCtx": {
+"label": "not-stale",
+"drawn_for": "strata"
+},
+"symgraph|docs/adr/0001-storage-engine.md|105|sqlite3": {
+"label": "not-stale",
+"drawn_for": "strata"
+},
+"symgraph|docs/review-2026-09-20.md|391|chacha20": {
+"label": "not-stale",
+"drawn_for": "strata"
+},
+"symgraph|docs/cli-mcp-parity.md|156|clap": {
+"label": "not-stale",
+"drawn_for": "strata"
+},
+"symgraph|docs/cli-mcp-parity.md|288|clap": {
+"label": "not-stale",
+"drawn_for": "strata"
+},
+"symgraph|docs/review-2026-09-20.md|243|isError": {
+"label": "not-stale",
+"drawn_for": "strata"
+},
+"symgraph|CHANGELOG.md|173|src/foo.rs": {
+"label": "not-a-repo-path",
+"drawn_for": "strata"
+},
+"symgraph|CHANGELOG.md|127|mermaid.min.js": {
+"label": "not-a-repo-path",
+"drawn_for": "strata"
+},
+"symgraph|README.md|451|settings.json": {
+"label": "not-a-repo-path",
+"drawn_for": "strata"
+},
+"symgraph|AGENTS.md|20|.symgraph/index.db": {
+"label": "not-a-repo-path",
+"drawn_for": "strata"
+},
+"symgraph|AGENTS.md|34|mcp/": {
+"label": "right",
+"drawn_for": "strata"
+},
+"symgraph|AGENTS.md|30|db/": {
+"label": "resolver-miss",
+"drawn_for": "strata"
+},
+"symgraph|docs/review-2026-09-20.md|399|build.yml": {
+"label": "not-a-repo-path",
+"drawn_for": "strata"
+},
+"symgraph|AGENTS.md|78|mcp/handlers/mytool.rs": {
+"label": "not-a-repo-path",
+"drawn_for": "strata"
+},
+"symgraph|README.md|348|.cursor/rules/symgraph.mdc": {
+"label": "not-a-repo-path",
+"drawn_for": "strata"
+},
+"symgraph|README.md|543|.symgraph/": {
+"label": "not-a-repo-path",
+"drawn_for": "strata"
+},
+"symgraph|AGENTS.md|31|extraction/": {
+"label": "right",
+"drawn_for": "strata"
+},
+"symgraph|devcontainer-feature/src/symgraph/README.md|7|devcontainer.json": {
+"label": "not-a-repo-path",
+"drawn_for": "strata"
+},
+"colab|docs/architecture.md|524|pipeline::prepare_scans": {
+"label": "right",
+"drawn_for": "strata"
+},
+"colab|.claude/skills/colab-extend/SKILL.md|216|Ungated": {
+"label": "right",
+"drawn_for": "strata"
+},
+"colab|plugins/claude/colab/skills/colab-codemod/SKILL.md|158|rust": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"colab|docs/completed-milestones.md|1254|compiler::compile": {
+"label": "right",
+"drawn_for": "strata"
+},
+"colab|CLAUDE.md|202|Check::verify": {
+"label": "right",
+"drawn_for": "strata"
+},
+"colab|docs/dsl.md|718|implements": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"colab|docs/completed-milestones.md|927|refactor": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"colab|evals/tasks/rename-across-code-and-docs/expected/README.md|11|LoadConfig": {
+"label": "right",
+"drawn_for": "strata"
+},
+"colab|CLAUDE.md|104|Custom": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"colab|docs/dogfood-log.md|44|Read": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"colab|.claude/skills/colab-extend/SKILL.md|226|Operation": {
+"label": "right",
+"drawn_for": "strata"
+},
+"colab|docs/development-plan.md|749|class": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"colab|docs/architecture.md|402|RuleSpec::action_name": {
+"label": "right",
+"drawn_for": "strata"
+},
+"colab|CLAUDE.md|219|Refactoring::apply_at": {
+"label": "right",
+"drawn_for": "strata"
+},
+"colab|docs/development-plan.md|348|Tree::from_tree_sitter": {
+"label": "right",
+"drawn_for": "strata"
+},
+"colab|docs/architecture.md|252|RuleSpec::action_name": {
+"label": "right",
+"drawn_for": "strata"
+},
+"colab|CLAUDE.md|204|BackendRegistry::get": {
+"label": "right",
+"drawn_for": "strata"
+},
+"colab|docs/architecture.md|503|Refactoring::run_phased": {
+"label": "right",
+"drawn_for": "strata"
+},
+"colab|CLAUDE.md|192|Refactoring::combine": {
+"label": "right",
+"drawn_for": "strata"
+},
+"colab|CLAUDE.md|196|FileChange::all_from_outcome": {
+"label": "right",
+"drawn_for": "strata"
+},
+"colab|docs/architecture.md|414|Refactoring::apply_at": {
+"label": "right",
+"drawn_for": "strata"
+},
+"colab|CLAUDE.md|222|Context::enter": {
+"label": "right",
+"drawn_for": "strata"
+},
+"colab|CLAUDE.md|198|Session::request_all": {
+"label": "right",
+"drawn_for": "strata"
+},
+"colab|docs/dogfood-log.md|199|PatternRule::compile": {
+"label": "right",
+"drawn_for": "strata"
+},
+"colab|CLAUDE.md|157|docs/dogfooding.md": {
+"label": "right",
+"drawn_for": "strata"
+},
+"colab|docs/dogfooding.md|174|dogfood-log.md#token-cost-m27--m22": {
+"label": "right",
+"drawn_for": "strata"
+},
+"colab|docs/development-plan.md|1085|hooks/hooks.json": {
+"label": "right",
+"drawn_for": "strata"
+},
+"colab|README.md|299|docs/completed-milestones.md": {
+"label": "right",
+"drawn_for": "strata"
+},
+"colab|CONTRIBUTING.md|31|crates/colab-cli/build.rs": {
+"label": "right",
+"drawn_for": "strata"
+},
+"colab|docs/completed-milestones.md|988|architecture.md#parsing-per-rule": {
+"label": "right",
+"drawn_for": "strata"
+},
+"colab|docs/features.md|121|./dsl.md#structural-patterns-langpattern": {
+"label": "right",
+"drawn_for": "strata"
+},
+"colab|docs/operations.md|103|../llms-full.txt": {
+"label": "right",
+"drawn_for": "strata"
+},
+"colab|docs/cli.md|450|renovate/colab.json": {
+"label": "right",
+"drawn_for": "strata"
+},
+"colab|docs/cli.md|608|colab.toml": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"colab|docs/features.md|594|docs/dsl.md": {
+"label": "right",
+"drawn_for": "strata"
+},
+"colab|docs/dsl.md|483|colab.toml": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"colab|docs/features.md|35|csharp::pattern": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"colab|plugins/claude/colab/skills/colab-codemod/SKILL.md|52|console.log($$$ARGS)": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"colab|plugins/claude/colab/skills/colab-codemod/references/recipes.md|88|another.module": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"colab|docs/dogfood-log.md|72|ts::pattern": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"colab|docs/features.md|63|python::call": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"colab|plugins/claude/colab/README.md|13|colab.references": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"colab|plugins/claude/colab/README.md|13|colab.list_rules": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"colab|docs/dogfood-log.md|124|rust::pattern": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"colab|examples/text/README.md|41|text::literal": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"colab|docs/features.md|27|cpp::include": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"colab|docs/dogfood-log.md|91|text::literal": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"colab|docs/completed-milestones.md|205|colab.apply": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"colab|docs/dogfood-log.md|79|modname": {
+"label": "not-stale",
+"drawn_for": "strata"
+},
+"colab|.claude/skills/colab-extend/SKILL.md|43|rename_nodes_by_text": {
+"label": "stale",
+"drawn_for": "strata"
+},
+"colab|docs/completed-milestones.md|909|typeDefinition": {
+"label": "not-stale",
+"drawn_for": "strata"
+},
+"colab|docs/dogfood-log.md|82|macro_regions": {
+"label": "stale",
+"drawn_for": "strata"
+},
+"colab|docs/development-plan.md|307|winnow": {
+"label": "not-stale",
+"drawn_for": "strata"
+},
+"colab|docs/development-plan.md|205|BOGUS": {
+"label": "not-stale",
+"drawn_for": "strata"
+},
+"colab|docs/completed-milestones.md|1170|libloading": {
+"label": "not-stale",
+"drawn_for": "strata"
+},
+"colab|docs/development-plan.md|109|peer_cred": {
+"label": "not-stale",
+"drawn_for": "strata"
+},
+"colab|docs/development-plan.md|444|led_forms": {
+"label": "stale",
+"drawn_for": "strata"
+},
+"colab|docs/development-plan.md|938|TopEntryPoint": {
+"label": "not-stale",
+"drawn_for": "strata"
+},
+"colab|docs/development-plan.md|209|blake3": {
+"label": "not-stale",
+"drawn_for": "strata"
+},
+"colab|docs/development-plan.md|564|ruff_python_parser": {
+"label": "not-stale",
+"drawn_for": "strata"
+},
+"colab|docs/development-plan.md|1126|rust/pattern_macro_contents": {
+"label": "right",
+"drawn_for": "strata"
+},
+"colab|docs/development-plan.md|651|date/tables.go": {
+"label": "not-a-repo-path",
+"drawn_for": "strata"
+},
+"colab|docs/completed-milestones.md|204|tools/call": {
+"label": "not-a-repo-path",
+"drawn_for": "strata"
+},
+"colab|plugins/claude/colab/skills/colab-codemod/SKILL.md|473|github/codeql-action/upload-sarif": {
+"label": "not-a-repo-path",
+"drawn_for": "strata"
+},
+"colab|docs/architecture.md|569|codemod.rs": {
+"label": "not-a-repo-path",
+"drawn_for": "strata"
+},
+"colab|docs/dogfood-log.md|142|js/": {
+"label": "resolver-miss",
+"drawn_for": "strata"
+},
+"colab|docs/development-plan.md|1209|benches/": {
+"label": "resolver-miss",
+"drawn_for": "strata"
+},
+"colab|docs/completed-milestones.md|878|.colab/packs/hygiene.codemod": {
+"label": "broken",
+"drawn_for": "strata"
+},
+"colab|docs/cli.md|970|workspace/applyEdit": {
+"label": "not-a-repo-path",
+"drawn_for": "strata"
+},
+"colab|tests/corpus/README.md|30|input/": {
+"label": "not-a-repo-path",
+"drawn_for": "strata"
+},
+"colab|docs/dogfood-log.md|99|rust/pattern_fields_and_paths": {
+"label": "right",
+"drawn_for": "strata"
+},
+"colab|docs/dogfood-log.md|79|language_server.rs": {
+"label": "broken",
+"drawn_for": "strata"
+},
+"serena|.serena/memories/adding_new_language_support_guide.md|73|download_to()": {
+"label": "right",
+"drawn_for": "strata"
+},
+"serena|docs/04-evaluation/030_results/010_cc_on_tianshou.md|232|replace_symbol_body": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"serena|CHANGELOG.md|1254|ReplaceSymbolBodyTool": {
+"label": "right",
+"drawn_for": "strata"
+},
+"serena|CHANGELOG.md|768|find_project_root": {
+"label": "right",
+"drawn_for": "strata"
+},
+"serena|CHANGELOG.md|533|replace_content": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"serena|CHANGELOG.md|916|write": {
+"label": "right",
+"drawn_for": "strata"
+},
+"serena|CHANGELOG.md|1258|search_for_pattern": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"serena|CHANGELOG.md|92|vars": {
+"label": "right",
+"drawn_for": "strata"
+},
+"serena|docs/02-usage/030_clients.md|197|cleanup": {
+"label": "right",
+"drawn_for": "strata"
+},
+"serena|CHANGELOG.md|944|get_diagnostics_for_file": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"serena|.serena/memories/trusted_projects.md|12|Project.validate_relative_path": {
+"label": "right",
+"drawn_for": "strata"
+},
+"serena|.serena/memories/repl.md|16|Representable": {
+"label": "right",
+"drawn_for": "strata"
+},
+"serena|CHANGELOG.md|153|src/solidlsp": {
+"label": "right",
+"drawn_for": "strata"
+},
+"serena|test/resources/repos/markdown/test_repo/guide.md|51|CONTRIBUTING.md": {
+"label": "right",
+"drawn_for": "strata"
+},
+"serena|docs/01-about/060_license.md|10|test/serena": {
+"label": "right",
+"drawn_for": "strata"
+},
+"serena|docs/02-usage/025_jetbrains_plugin.md|7|020_running.md": {
+"label": "right",
+"drawn_for": "strata"
+},
+"serena|.serena/memories/adding_new_language_support_guide.md|119|src/solidlsp/initialize_params.py": {
+"label": "right",
+"drawn_for": "strata"
+},
+"serena|docs/02-usage/020_running.md|95|.serena/project.yml": {
+"label": "right",
+"drawn_for": "strata"
+},
+"serena|.serena/memories/task_completion.md|3|test/": {
+"label": "right",
+"drawn_for": "strata"
+},
+"serena|test/resources/repos/markdown/test_repo/README.md|49|CONTRIBUTING.md": {
+"label": "right",
+"drawn_for": "strata"
+},
+"serena|docs/02-usage/070_security.md|184|pyproject.toml": {
+"label": "right",
+"drawn_for": "strata"
+},
+"serena|README.md|273|src/solidlsp": {
+"label": "right",
+"drawn_for": "strata"
+},
+"serena|docs/04-evaluation/030_results/010_cc_on_tianshou.md|113|CHANGELOG.md": {
+"label": "right",
+"drawn_for": "strata"
+},
+"serena|docs/02-usage/050_configuration.md|839|./gradlew": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"serena|.serena/memories/repl.md|62|s.vars()": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"serena|CHANGELOG.md|607|subprocess.run": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"serena|docs/04-evaluation/030_results/040_glm_on_tianshou.md|65|Collector._collect": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"serena|.serena/memories/adding_new_language_support_guide.md|65|subprocess.run": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"serena|CHANGELOG.md|268|os.replace": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"serena|.serena/memories/repl.md|31|s.info(\"<facade>\")": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"serena|docs/02-usage/050_configuration.md|85|lsp.find_symbol": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"serena|CHANGELOG.md|202|ReplacementOccurrence.end_line": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"serena|CHANGELOG.md|397|LanguageServerManager.start": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"serena|.serena/memories/repl.md|32|s.info(\"<facade>.<method>\")": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"serena|.serena/memories/repl.md|45|s.info(\"<Type>\")": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"serena|.serena/memories/repl.md|45|s.info(\"<facade>.<Type>\")": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"serena|docs/04-evaluation/030_results/010_cc_on_tianshou.md|283|type_hierarchy": {
+"label": "not-stale",
+"drawn_for": "strata"
+},
+"serena|DOCKER.md|142|SERENA_DASHBOARD_PORT": {
+"label": "not-stale",
+"drawn_for": "strata"
+},
+"serena|docs/04-evaluation/030_results/030_copilot_cli_on_ente.md|130|apply_patch": {
+"label": "not-stale",
+"drawn_for": "strata"
+},
+"serena|docs/04-evaluation/030_results/040_glm_on_tianshou.md|359|numpy.array": {
+"label": "not-stale",
+"drawn_for": "strata"
+},
+"serena|CHANGELOG.md|840|jet_brains_list_inspections": {
+"label": "not-stale",
+"drawn_for": "strata"
+},
+"serena|AGENTS.md|2|critical_info": {
+"label": "not-stale",
+"drawn_for": "strata"
+},
+"serena|CHANGELOG.md|260|jetbrains_rename": {
+"label": "not-stale",
+"drawn_for": "strata"
+},
+"serena|docs/04-evaluation/030_results/040_glm_on_tianshou.md|251|_HACKY_create_info_batch": {
+"label": "not-stale",
+"drawn_for": "strata"
+},
+"serena|docs/04-evaluation/030_results/010_cc_on_tianshou.md|222|Collector": {
+"label": "not-stale",
+"drawn_for": "strata"
+},
+"serena|docs/04-evaluation/030_results/040_glm_on_tianshou.md|153|numpy.array": {
+"label": "not-stale",
+"drawn_for": "strata"
+},
+"serena|CHANGELOG.md|1319|ignore_paths": {
+"label": "not-stale",
+"drawn_for": "strata"
+},
+"serena|docs/04-evaluation/030_results/030_copilot_cli_on_ente.md|165|waitSeconds": {
+"label": "not-stale",
+"drawn_for": "strata"
+},
+"serena|docs/02-usage/030_clients.md|563|.grok/hooks/serena-hooks.json": {
+"label": "not-a-repo-path",
+"drawn_for": "strata"
+},
+"serena|CHANGELOG.md|447|window/logMessage": {
+"label": "not-a-repo-path",
+"drawn_for": "strata"
+},
+"serena|CHANGELOG.md|1319|myproject.template.yml": {
+"label": "broken",
+"drawn_for": "strata"
+},
+"serena|docs/04-evaluation/030_results/030_copilot_cli_on_ente.md|117|desktop/node_modules": {
+"label": "not-a-repo-path",
+"drawn_for": "strata"
+},
+"serena|docs/03-special-guides/scala_setup_guide_for_serena.md|117|.metals/metals.mv.db": {
+"label": "not-a-repo-path",
+"drawn_for": "strata"
+},
+"serena|docs/04-evaluation/030_results/010_cc_on_tianshou.md|232|CollectStats/refresh_std_array_stats": {
+"label": "not-a-repo-path",
+"drawn_for": "strata"
+},
+"serena|docs/02-usage/060_dashboard.md|48|global-config": {
+"label": "not-a-repo-path",
+"drawn_for": "strata"
+},
+"serena|docs/04-evaluation/030_results/030_copilot_cli_on_ente.md|304|desktop/node_modules": {
+"label": "not-a-repo-path",
+"drawn_for": "strata"
+},
+"serena|docs/04-evaluation/030_results/020_codex_on_jbplugin.md|343|InspectionRunner.java": {
+"label": "not-a-repo-path",
+"drawn_for": "strata"
+},
+"serena|docs/02-usage/030_clients.md|14|start-mcp-server": {
+"label": "not-a-repo-path",
+"drawn_for": "strata"
+},
+"serena|docs/03-special-guides/scala_setup_guide_for_serena.md|20|.metals/": {
+"label": "not-a-repo-path",
+"drawn_for": "strata"
+},
+"serena|docs/02-usage/050_configuration.md|13|project-config": {
+"label": "not-a-repo-path",
+"drawn_for": "strata"
+},
+"crush|.agents/skills/shell-builtins/SKILL.md|26|builtinHandler()": {
+"label": "right",
+"drawn_for": "strata"
+},
+"crush|.agents/skills/shell-builtins/SKILL.md|15|standardHandlers()": {
+"label": "right",
+"drawn_for": "strata"
+},
+"crush|docs/server/API.md|348|allow": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"crush|docs/server/API.md|213|message": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"crush|docs/server/API.md|269|message": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"crush|docs/hooks/README.md|956|allow": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"crush|internal/agent/tools/lsp_replace_symbol.md|1|edit": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"crush|AGENTS.md|231|quickStyle": {
+"label": "right",
+"drawn_for": "strata"
+},
+"crush|.agents/skills/builtin-skills/SKILL.md|19|DiscoverBuiltin()": {
+"label": "right",
+"drawn_for": "strata"
+},
+"crush|.agents/skills/shell-builtins/SKILL.md|14|builtinHandler()": {
+"label": "right",
+"drawn_for": "strata"
+},
+"crush|internal/skills/builtin/crush-hooks/SKILL.md|41|trigger": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"crush|internal/ui/AGENTS.md|232|list.TotalHeight": {
+"label": "right",
+"drawn_for": "strata"
+},
+"crush|internal/ui/AGENTS.md|158|dialog/dialog.go": {
+"label": "right",
+"drawn_for": "strata"
+},
+"crush|docs/server/API.md|14|README.md#addresses": {
+"label": "right",
+"drawn_for": "strata"
+},
+"crush|docs/config/FUTURE.md|299|crush.json": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"crush|AGENTS.md|103|crush.json": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"crush|internal/ui/AGENTS.md|205|list/": {
+"label": "right",
+"drawn_for": "strata"
+},
+"crush|README.md|348|crush.json": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"crush|AGENTS.md|216|quickstyle.go": {
+"label": "right",
+"drawn_for": "strata"
+},
+"crush|internal/ui/AGENTS.md|206|common/": {
+"label": "right",
+"drawn_for": "strata"
+},
+"crush|internal/ui/AGENTS.md|130|chat/tools.go": {
+"label": "right",
+"drawn_for": "strata"
+},
+"crush|AGENTS.md|100|internal/db/migrations/": {
+"label": "right",
+"drawn_for": "strata"
+},
+"crush|internal/ui/AGENTS.md|209|attachments/": {
+"label": "right",
+"drawn_for": "strata"
+},
+"crush|docs/hooks/FUTURE.md|262|README.md": {
+"label": "right",
+"drawn_for": "strata"
+},
+"crush|AGENTS.md|139|fmt.Errorf": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"crush|docs/hooks/FUTURE.md|233|Runner.Run": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"crush|internal/ui/AGENTS.md|74|tea.Cmd": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"crush|internal/ui/AGENTS.md|77|UI.Update()": {
+"label": "right",
+"drawn_for": "strata"
+},
+"crush|internal/ui/AGENTS.md|195|*app.App": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"crush|AGENTS.md|149|t.SetEnv()": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"crush|internal/ui/AGENTS.md|81|list.List": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"crush|internal/ui/AGENTS.md|29|layout.main": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"crush|internal/ui/AGENTS.md|44|list.List": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"crush|internal/ui/AGENTS.md|30|layout.status": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"crush|internal/ui/AGENTS.md|9|tea.Cmd": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"crush|internal/ui/AGENTS.md|34|canvas.Render()": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"crush|docs/hooks/FUTURE.md|205|updated_prompt": {
+"label": "not-stale",
+"drawn_for": "strata"
+},
+"crush|README.md|244|AZURE_OPENAI_API_ENDPOINT": {
+"label": "not-stale",
+"drawn_for": "strata"
+},
+"crush|internal/skills/builtin/jq/SKILL.md|39|input_line_number": {
+"label": "not-stale",
+"drawn_for": "strata"
+},
+"crush|docs/hooks/README.md|183|UserPromptSubmit": {
+"label": "not-stale",
+"drawn_for": "strata"
+},
+"crush|docs/hooks/README.md|197|mcp__docker_io__list__1a2b3c": {
+"label": "not-stale",
+"drawn_for": "strata"
+},
+"crush|internal/skills/builtin/crush-config/SKILL.md|472|api_endpoint": {
+"label": "not-stale",
+"drawn_for": "strata"
+},
+"crush|AGENTS.md|125|modernize": {
+"label": "not-stale",
+"drawn_for": "strata"
+},
+"crush|docs/hooks/FUTURE.md|26|context_files": {
+"label": "not-stale",
+"drawn_for": "strata"
+},
+"crush|docs/hooks/README.md|194|mcp__<server>__<tool>": {
+"label": "not-stale",
+"drawn_for": "strata"
+},
+"crush|docs/hooks/FUTURE.md|10|context_files": {
+"label": "not-stale",
+"drawn_for": "strata"
+},
+"crush|README.md|234|GROQ_API_KEY": {
+"label": "not-stale",
+"drawn_for": "strata"
+},
+"crush|README.md|245|AZURE_OPENAI_API_KEY": {
+"label": "not-stale",
+"drawn_for": "strata"
+},
+"crush|docs/plugins/README.md|55|.crush/plugins": {
+"label": "not-a-repo-path",
+"drawn_for": "strata"
+},
+"crush|internal/skills/builtin/crush-config/SKILL.md|18|.crush.json": {
+"label": "not-a-repo-path",
+"drawn_for": "strata"
+},
+"crush|.agents/skills/builtin-skills/SKILL.md|41|builtin/crush-hooks/": {
+"label": "right",
+"drawn_for": "strata"
+},
+"crush|docs/hooks/README.md|555|hooks/no-rm-rf.sh": {
+"label": "not-a-repo-path",
+"drawn_for": "strata"
+},
+"crush|docs/hooks/README.md|95|os/exec": {
+"label": "not-a-repo-path",
+"drawn_for": "strata"
+},
+"crush|docs/config/README.md|524|.crush/plugins": {
+"label": "not-a-repo-path",
+"drawn_for": "strata"
+},
+"crush|README.md|510|subscriptions/listen": {
+"label": "not-a-repo-path",
+"drawn_for": "strata"
+},
+"crush|README.md|312|./crushrc": {
+"label": "not-a-repo-path",
+"drawn_for": "strata"
+},
+"crush|docs/plugins/README.md|19|.crush/plugins/": {
+"label": "not-a-repo-path",
+"drawn_for": "strata"
+},
+"crush|AGENTS.md|67|charm.land/catwalk": {
+"label": "not-a-repo-path",
+"drawn_for": "strata"
+},
+"crush|internal/skills/builtin/crush-config/SKILL.md|66|true/false/1/0/yes/no": {
+"label": "not-a-repo-path",
+"drawn_for": "strata"
+},
+"crush|AGENTS.md|66|charm.land/glamour/v2": {
+"label": "not-a-repo-path",
+"drawn_for": "strata"
+},
+"codex|codex-rs/collaboration-mode-templates/templates/plan.md|15|update_plan": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"codex|codex-rs/cloud-client/README.md|63|add_user_message": {
+"label": "right",
+"drawn_for": "strata"
+},
+"codex|codex-rs/skills/src/assets/samples/openai-docs/references/upgrading-to-gpt-6-astra.md|204|configuration_update": {
+"label": "right",
+"drawn_for": "strata"
+},
+"codex|codex-rs/message-board-mcp/README.md|28|LocalBoardConnection": {
+"label": "right",
+"drawn_for": "strata"
+},
+"codex|codex-rs/app-server/README.md|798|providerName": {
+"label": "right",
+"drawn_for": "strata"
+},
+"codex|sdk/python/examples/README.md|14|ExternalMessage": {
+"label": "right",
+"drawn_for": "strata"
+},
+"codex|sdk/python/docs/faq.md|24|TurnResult": {
+"label": "right",
+"drawn_for": "strata"
+},
+"codex|codex-rs/message-board-mcp/README.md|84|MessageBoardMcpServer": {
+"label": "right",
+"drawn_for": "strata"
+},
+"codex|codex-rs/app-server/README.md|27|null": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"codex|codex-rs/core/gpt_5_2_prompt.md|294|update_plan": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"codex|codex-rs/ext/image-generation/imagegen_gif_description.md|3|frame_duration_ms": {
+"label": "right",
+"drawn_for": "strata"
+},
+"codex|codex-rs/core/gpt_5_1_prompt.md|329|update_plan": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"codex|codex-rs/config/src/loader/README.md|50|ConfigLayerStack::effective_config()": {
+"label": "right",
+"drawn_for": "strata"
+},
+"codex|codex-rs/http-client/README.md|105|HttpClientFactory::build_client_without_request_logging": {
+"label": "right",
+"drawn_for": "strata"
+},
+"codex|codex-rs/rollout-trace/README.md|180|TraceWriter::flush": {
+"label": "right",
+"drawn_for": "strata"
+},
+"codex|codex-rs/network-proxy/README.md|121|StaticNetworkProxyConfig::from_slice_strict": {
+"label": "right",
+"drawn_for": "strata"
+},
+"codex|codex-rs/otel/README.md|265|SessionTelemetry::shutdown_metrics()": {
+"label": "right",
+"drawn_for": "strata"
+},
+"codex|codex-rs/http-client/README.md|106|RouteAwareClientPool::new_without_request_logging": {
+"label": "right",
+"drawn_for": "strata"
+},
+"codex|codex-rs/otel/README.md|264|OtelProvider::shutdown()": {
+"label": "right",
+"drawn_for": "strata"
+},
+"codex|codex-rs/rollout-trace/README.md|148|PayloadReader::read": {
+"label": "right",
+"drawn_for": "strata"
+},
+"codex|codex-rs/exec-server/README.md|527|RemoteEnvironmentConfig::new(...)": {
+"label": "right",
+"drawn_for": "strata"
+},
+"codex|sdk/python/examples/README.md|78|07_image_and_text/": {
+"label": "right",
+"drawn_for": "strata"
+},
+"codex|codex-rs/skills/src/assets/samples/imagegen/SKILL.md|307|references/codex-network.md": {
+"label": "right",
+"drawn_for": "strata"
+},
+"codex|sdk/python/examples/README.md|72|04_models_and_metadata/": {
+"label": "right",
+"drawn_for": "strata"
+},
+"codex|codex-rs/config/src/loader/README.md|89|fingerprint.rs": {
+"label": "right",
+"drawn_for": "strata"
+},
+"codex|sdk/python/examples/README.md|82|09_async_parity/": {
+"label": "right",
+"drawn_for": "strata"
+},
+"codex|codex-rs/linux-sandbox/README.md|14|tests/suite/sandbox.rs": {
+"label": "right",
+"drawn_for": "strata"
+},
+"codex|codex-rs/skills/src/assets/samples/imagegen/references/cli.md|3|scripts/image_gen.py": {
+"label": "right",
+"drawn_for": "strata"
+},
+"codex|.github/workflows/README.md|10|bazel.yml": {
+"label": "right",
+"drawn_for": "strata"
+},
+"codex|codex-rs/skills/src/assets/samples/skill-creator/SKILL.md|101|agents/openai.yaml": {
+"label": "right",
+"drawn_for": "strata"
+},
+"codex|docs/license.md|3|../LICENSE": {
+"label": "right",
+"drawn_for": "strata"
+},
+"codex|codex-rs/skills/src/assets/samples/skill-creator/SKILL.md|64|scripts/": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"codex|codex-rs/skills/src/assets/samples/imagegen/references/prompting.md|81|references/image-api.md": {
+"label": "right",
+"drawn_for": "strata"
+},
+"codex|codex-rs/skills/src/assets/samples/skill-creator/references/openai_yaml.md|47|policy.allow_implicit_invocation": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"codex|codex-rs/ext/memories/templates/memories/read_path.md|30|session_meta.payload.id": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"codex|third_party/v8/README.md|60|rusty_v8_<version>_release_manifests.sha256": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"codex|sdk/python/docs/api-reference.md|105|features.personality": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"codex|third_party/v8/README.md|61|rusty_v8_<version>.sha256": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"codex|codex-rs/ext/web-search/web_run_description.md|54|web.run": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"codex|codex-rs/otel/README.md|131|codex.agent_response": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"codex|codex-rs/otel/README.md|148|turn.id": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"codex|codex-rs/otel/README.md|105|skill.name": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"codex|codex-rs/network-proxy/README.md|228|network.policy.scope": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"codex|codex-rs/otel/README.md|108|user.id": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"codex|sdk/python/docs/api-reference.md|235|CodexConfig.codex_bin": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"codex|codex-rs/docs/bazel.md|12|rules_rs": {
+"label": "not-stale",
+"drawn_for": "strata"
+},
+"codex|third_party/v8/README.md|271|v8_abseil": {
+"label": "not-stale",
+"drawn_for": "strata"
+},
+"codex|third_party/v8/README.md|152|V8_COPTS": {
+"label": "not-stale",
+"drawn_for": "strata"
+},
+"codex|codex-rs/docs/bazel.md|15|rust_library": {
+"label": "not-stale",
+"drawn_for": "strata"
+},
+"codex|codex-rs/ext/web-search/web_run_description.md|53|turn2search5": {
+"label": "not-stale",
+"drawn_for": "strata"
+},
+"codex|codex-rs/user-verification/README.md|15|SIGNING_IDENTITY": {
+"label": "not-stale",
+"drawn_for": "strata"
+},
+"codex|codex-rs/user-verification/README.md|14|TEMPLATE_APP": {
+"label": "not-stale",
+"drawn_for": "strata"
+},
+"codex|codex-rs/exec-server/README.md|182|message_start_seq": {
+"label": "not-stale",
+"drawn_for": "strata"
+},
+"codex|codex-rs/protocol/README.md|7|Ext": {
+"label": "not-stale",
+"drawn_for": "strata"
+},
+"codex|third_party/v8/README.md|251|v8_icu": {
+"label": "not-stale",
+"drawn_for": "strata"
+},
+"codex|third_party/v8/README.md|275|download_and_extract": {
+"label": "not-stale",
+"drawn_for": "strata"
+},
+"codex|codex-rs/voice-host/README.md|101|packaged_runtime": {
+"label": "not-stale",
+"drawn_for": "strata"
+},
+"codex|codex-rs/app-server-daemon/README.md|63|requirements.toml": {
+"label": "not-a-repo-path",
+"drawn_for": "strata"
+},
+"codex|third_party/voice/README.md|262|openai/codex": {
+"label": "not-a-repo-path",
+"drawn_for": "strata"
+},
+"codex|codex-rs/app-server/README.md|113|turn/completed": {
+"label": "not-a-repo-path",
+"drawn_for": "strata"
+},
+"codex|codex-rs/rollout-trace/AGENTS.md|11|manifest.json": {
+"label": "not-a-repo-path",
+"drawn_for": "strata"
+},
+"codex|codex-rs/app-server/README.md|240|userVerification/verify": {
+"label": "not-a-repo-path",
+"drawn_for": "strata"
+},
+"codex|codex-rs/app-server/README.md|368|unavailable/providerUnavailable": {
+"label": "not-a-repo-path",
+"drawn_for": "strata"
+},
+"codex|codex-rs/app-server-client/README.md|50|thread/resume": {
+"label": "not-a-repo-path",
+"drawn_for": "strata"
+},
+"codex|codex-rs/app-server/README.md|194|turn/start.cyberAccessProgram": {
+"label": "not-a-repo-path",
+"drawn_for": "strata"
+},
+"codex|codex-rs/memories/write/templates/memories/consolidation.md|765|memory_summary.md": {
+"label": "not-a-repo-path",
+"drawn_for": "strata"
+},
+"codex|codex-rs/skills/src/assets/samples/imagegen/references/cli.md|177|output/imagegen/": {
+"label": "not-a-repo-path",
+"drawn_for": "strata"
+},
+"codex|codex-rs/app-server/README.md|528|thread/attachment/add": {
+"label": "not-a-repo-path",
+"drawn_for": "strata"
+},
+"codex|codex-rs/app-server/README.md|265|thread/start": {
+"label": "not-a-repo-path",
+"drawn_for": "strata"
+},
+"symgraph|CHANGELOG.md|124|.min.js": {
+"label": "not-a-repo-path",
+"drawn_for": "strata"
+},
+"symgraph|README.md|348|.cursor/mcp.json": {
+"label": "not-a-repo-path",
+"drawn_for": "strata"
+},
+"symgraph|README.md|347|.claude/settings.json": {
+"label": "not-a-repo-path",
+"drawn_for": "strata"
+},
+"colab|examples/polyglot/README.md|50|a.b.C": {
+"label": "not-a-repo-path",
+"drawn_for": "strata"
+},
+"colab|docs/cli.md|1230|python/3.12-typing": {
+"label": "not-a-repo-path",
+"drawn_for": "strata"
+},
+"colab|CLAUDE.md|216|./": {
+"label": "not-a-repo-path",
+"drawn_for": "strata"
+},
+"colab|CLAUDE.md|159|.dogfood/colab": {
+"label": "not-a-repo-path",
+"drawn_for": "strata"
+},
+"colab|docs/completed-milestones.md|750|java/8-to-21": {
+"label": "not-a-repo-path",
+"drawn_for": "strata"
+},
+"crush|docs/hooks/FUTURE.md|234|sessionAgent.Run": {
+"label": "right",
+"drawn_for": "strata"
+},
+"crush|internal/ui/AGENTS.md|223|list.List": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"crush|internal/ui/AGENTS.md|231|lexers.Match": {
+"label": "wrong",
+"drawn_for": "strata"
+},
+"crush|README.md|387|themes/": {
+"label": "not-a-repo-path",
+"drawn_for": "strata"
+},
+"symgraph|docs/review-2026-09-20.md|519|src/server.rs": {
+"label": "right",
+"drawn_for": "rule"
+},
+"symgraph|docs/cli-mcp-parity.md|209|symbol::handle_references": {
+"label": "right",
+"drawn_for": "rule"
+},
+"symgraph|docs/cli-mcp-parity.md|203|status::handle_status": {
+"label": "right",
+"drawn_for": "rule"
+},
+"symgraph|docs/review-2026-09-20.md|42|mcp/types.rs:27": {
+"label": "right",
+"drawn_for": "rule"
+},
+"symgraph|docs/review-2026-09-20.md|465|tests/cli_parity_test.rs": {
+"label": "right",
+"drawn_for": "rule"
+},
+"symgraph|CHANGELOG.md|71|Shebang::Custom": {
+"label": "right",
+"drawn_for": "rule"
+},
+"symgraph|docs/review-2026-09-20.md|260|src/ops/mod.rs": {
+"label": "right",
+"drawn_for": "rule"
+},
+"symgraph|docs/review-2026-09-20.md|154|mcp/mod.rs": {
+"label": "right",
+"drawn_for": "rule"
+},
+"symgraph|AGENTS.md|81|tests/integration_test.rs": {
+"label": "right",
+"drawn_for": "rule"
+},
+"symgraph|docs/review-2026-09-20.md|115|LanguageConfig": {
+"label": "right",
+"drawn_for": "rule"
+},
+"symgraph|docs/review-2026-09-20.md|202|get_edge_endpoints()": {
+"label": "right",
+"drawn_for": "rule"
+},
+"symgraph|docs/review-2026-09-20.md|42|SymbolRequest": {
+"label": "right",
+"drawn_for": "rule"
+},
+"symgraph|docs/review-2026-09-20.md|68|ContextRequest": {
+"label": "right",
+"drawn_for": "rule"
+},
+"symgraph|docs/review-2026-09-20.md|68|BlameRequest": {
+"label": "right",
+"drawn_for": "rule"
+},
+"symgraph|docs/cli-mcp-parity.md|101|ModuleGraph": {
+"label": "right",
+"drawn_for": "rule"
+},
+"symgraph|docs/review-2026-09-20.md|69|SearchRequest": {
+"label": "right",
+"drawn_for": "rule"
+},
+"symgraph|docs/review-2026-09-20.md|69|ChurnRequest": {
+"label": "right",
+"drawn_for": "rule"
+},
+"symgraph|docs/review-2026-09-20.md|321|CallList": {
+"label": "right",
+"drawn_for": "rule"
+},
+"symgraph|docs/cli-mcp-parity.md|100|ImpactBreakdown": {
+"label": "right",
+"drawn_for": "rule"
+},
+"symgraph|docs/review-2026-09-20.md|309|SymbolHint": {
+"label": "right",
+"drawn_for": "rule"
+},
+"symgraph|docs/cli-mcp-parity.md|101|CouplingScore": {
+"label": "right",
+"drawn_for": "rule"
+},
+"symgraph|docs/review-2026-09-20.md|321|UnusedResult": {
+"label": "right",
+"drawn_for": "rule"
+},
+"colab|README.md|161|docs/dsl.md": {
+"label": "right",
+"drawn_for": "rule"
+},
+"colab|docs/dsl.md|1124|../examples/rust/scoped_rename/": {
+"label": "right",
+"drawn_for": "rule"
+},
+"colab|README.md|374|examples/packs/": {
+"label": "right",
+"drawn_for": "rule"
+},
+"colab|CLAUDE.md|107|docs/features.md": {
+"label": "right",
+"drawn_for": "rule"
+},
+"colab|examples/packs/README.md|26|go/README.md": {
+"label": "right",
+"drawn_for": "rule"
+},
+"colab|docs/README.md|4|../README.md": {
+"label": "right",
+"drawn_for": "rule"
+},
+"colab|CLAUDE.md|93|SourceLanguage": {
+"label": "right",
+"drawn_for": "rule"
+},
+"colab|docs/development-plan.md|1080|evals/results.md": {
+"label": "right",
+"drawn_for": "rule"
+},
+"colab|docs/cli.md|272|old($X)": {
+"label": "wrong",
+"drawn_for": "rule"
+},
+"colab|docs/conformance.md|133|old(\"keep\")": {
+"label": "wrong",
+"drawn_for": "rule"
+},
+"colab|.claude/skills/colab-extend/SKILL.md|199|action_name()": {
+"label": "right",
+"drawn_for": "rule"
+},
+"colab|docs/conformance.md|133|old(\"tmp\")": {
+"label": "wrong",
+"drawn_for": "rule"
+},
+"colab|docs/development-plan.md|918|sizeof(x)": {
+"label": "wrong",
+"drawn_for": "rule"
+},
+"colab|docs/development-plan.md|106|old($A)": {
+"label": "wrong",
+"drawn_for": "rule"
+},
+"colab|docs/conformance.md|71|log(\"a\")": {
+"label": "wrong",
+"drawn_for": "rule"
+},
+"colab|docs/dogfood-log.md|74|change_diff(change)": {
+"label": "right",
+"drawn_for": "rule"
+},
+"colab|docs/development-plan.md|745|sizeof(ns::T)": {
+"label": "wrong",
+"drawn_for": "rule"
+},
+"colab|CLAUDE.md|206|add_conflict(s)": {
+"label": "right",
+"drawn_for": "rule"
+},
+"colab|docs/development-plan.md|55|add_conflict(s)": {
+"label": "right",
+"drawn_for": "rule"
+},
+"colab|CLAUDE.md|101|sizeof(x)": {
+"label": "wrong",
+"drawn_for": "rule"
+},
+"colab|CLAUDE.md|198|LspOracle": {
+"label": "right",
+"drawn_for": "rule"
+},
+"colab|CLAUDE.md|92|LanguageBackend": {
+"label": "right",
+"drawn_for": "rule"
+},
+"colab|docs/dogfood-log.md|100|MacroContents": {
+"label": "right",
+"drawn_for": "rule"
+},
+"colab|.claude/skills/colab-extend/SKILL.md|177|RuleSpec": {
+"label": "right",
+"drawn_for": "rule"
+},
+"colab|CLAUDE.md|219|SingleRule": {
+"label": "right",
+"drawn_for": "rule"
+},
+"colab|docs/development-plan.md|998|CallShape": {
+"label": "right",
+"drawn_for": "rule"
+},
+"colab|CLAUDE.md|202|RuleRun": {
+"label": "right",
+"drawn_for": "rule"
+},
+"colab|.claude/skills/colab-extend/SKILL.md|84|SymbolRename": {
+"label": "right",
+"drawn_for": "rule"
+},
+"colab|docs/dogfood-log.md|94|ScopedOperation": {
+"label": "right",
+"drawn_for": "rule"
+},
+"colab|CLAUDE.md|94|SourceParser": {
+"label": "right",
+"drawn_for": "rule"
+},
+"colab|docs/completed-milestones.md|1053|BackendRegistry": {
+"label": "right",
+"drawn_for": "rule"
+},
+"serena|.serena/memories/adding_new_language_support_guide.md|157|EclipseJDTLS._start_server": {
+"label": "right",
+"drawn_for": "rule"
+},
+"serena|docs/04-evaluation/030_results/030_copilot_cli_on_ente.md|155|replace_symbol_body(createMainWindow)": {
+"label": "wrong",
+"drawn_for": "rule"
+},
+"serena|CHANGELOG.md|815|JuliaLanguageServer": {
+"label": "right",
+"drawn_for": "rule"
+},
+"serena|docs/03-special-guides/scala_setup_guide_for_serena.md|123|../02-usage/050_configuration.md": {
+"label": "right",
+"drawn_for": "rule"
+},
+"serena|CHANGELOG.md|697|SolidLSPException": {
+"label": "right",
+"drawn_for": "rule"
+},
+"serena|.serena/memories/project_structure.md|17|src/interprompt/": {
+"label": "right",
+"drawn_for": "rule"
+},
+"serena|CHANGELOG.md|1060|JetBrainsRenameTool": {
+"label": "right",
+"drawn_for": "rule"
+},
+"serena|CHANGELOG.md|566|AnsibleLanguageServer": {
+"label": "right",
+"drawn_for": "rule"
+},
+"serena|docs/03-special-guides/scala_setup_guide_for_serena.md|44|project/plugins.sbt": {
+"label": "wrong",
+"drawn_for": "rule"
+},
+"serena|.serena/memories/repl.md|33|info(*items)": {
+"label": "right",
+"drawn_for": "rule"
+},
+"serena|CHANGELOG.md|412|DartLanguageServer._start_server": {
+"label": "right",
+"drawn_for": "rule"
+},
+"serena|CHANGELOG.md|1134|ReplaceContentTool": {
+"label": "right",
+"drawn_for": "rule"
+},
+"serena|docs/04-evaluation/030_results/030_copilot_cli_on_ente.md|143|replace_symbol_body(uniqueSavePath)": {
+"label": "wrong",
+"drawn_for": "rule"
+},
+"serena|CHANGELOG.md|278|save_yaml()": {
+"label": "right",
+"drawn_for": "rule"
+},
+"serena|CHANGELOG.md|715|displayLastExecution(null)": {
+"label": "right",
+"drawn_for": "rule"
+},
+"serena|.serena/memories/repl.md|106|list_projects()": {
+"label": "right",
+"drawn_for": "rule"
+},
+"serena|.serena/memories/repl.md|117|exclude_editing()": {
+"label": "right",
+"drawn_for": "rule"
+},
+"serena|CHANGELOG.md|726|search_text(is_glob=True)": {
+"label": "right",
+"drawn_for": "rule"
+},
+"serena|docs/02-usage/050_configuration.md|250|embed_memory(name)": {
+"label": "right",
+"drawn_for": "rule"
+},
+"serena|.serena/memories/repl.md|106|project_context(name)": {
+"label": "right",
+"drawn_for": "rule"
+},
+"serena|CHANGELOG.md|713|loadLastExecution()": {
+"label": "right",
+"drawn_for": "rule"
+},
+"serena|CHANGELOG.md|1096|ListQueryableProjectsTool": {
+"label": "right",
+"drawn_for": "rule"
+},
+"serena|CHANGELOG.md|564|SolidLSPException": {
+"label": "right",
+"drawn_for": "rule"
+},
+"serena|CHANGELOG.md|821|EclipseJDTLS": {
+"label": "right",
+"drawn_for": "rule"
+},
+"serena|src/solidlsp/language_servers/elixir_tools/README.md|81|ElixirTools": {
+"label": "right",
+"drawn_for": "rule"
+},
+"serena|CHANGELOG.md|200|TypeScriptServerCrashedError": {
+"label": "right",
+"drawn_for": "rule"
+},
+"serena|CHANGELOG.md|8|ToolMarkerCanEdit": {
+"label": "right",
+"drawn_for": "rule"
+},
+"serena|CHANGELOG.md|353|GodotLanguageServer": {
+"label": "right",
+"drawn_for": "rule"
+},
+"crush|AGENTS.md|219|quickStyle": {
+"label": "right",
+"drawn_for": "rule"
+},
+"crush|internal/ui/AGENTS.md|65|SetMessages()": {
+"label": "right",
+"drawn_for": "rule"
+},
+"crush|docs/config/README.md|1310|../../schema.json": {
+"label": "right",
+"drawn_for": "rule"
+},
+"crush|AGENTS.md|216|quickStyle(opts)": {
+"label": "right",
+"drawn_for": "rule"
+},
+"crush|internal/skills/builtin/crush-config/SKILL.md|293|.agents/skills": {
+"label": "wrong",
+"drawn_for": "rule"
+},
+"crush|AGENTS.md|227|quickStyle": {
+"label": "right",
+"drawn_for": "rule"
+},
+"crush|docs/server/README.md|14|./API.md": {
+"label": "right",
+"drawn_for": "rule"
+},
+"crush|.agents/skills/builtin-skills/SKILL.md|40|builtin/crush-config/": {
+"label": "right",
+"drawn_for": "rule"
+},
+"crush|internal/ui/AGENTS.md|142|chat/lsp_restart.go": {
+"label": "right",
+"drawn_for": "rule"
+},
+"crush|.agents/skills/shell-builtins/SKILL.md|66|standardHandlers()": {
+"label": "right",
+"drawn_for": "rule"
+},
+"crush|.agents/skills/builtin-skills/SKILL.md|42|builtin/jq/": {
+"label": "right",
+"drawn_for": "rule"
+},
+"crush|.agents/skills/shell-builtins/SKILL.md|65|builtinHandler()": {
+"label": "right",
+"drawn_for": "rule"
+},
+"crush|.agents/skills/builtin-skills/SKILL.md|23|Deduplicate()": {
+"label": "right",
+"drawn_for": "rule"
+},
+"crush|internal/ui/AGENTS.md|69|drawSidebar()": {
+"label": "right",
+"drawn_for": "rule"
+},
+"crush|AGENTS.md|248|quickStyle": {
+"label": "right",
+"drawn_for": "rule"
+},
+"crush|internal/ui/AGENTS.md|130|NewToolMessageItem": {
+"label": "right",
+"drawn_for": "rule"
+},
+"crush|internal/ui/AGENTS.md|107|MessageItem": {
+"label": "wrong",
+"drawn_for": "rule"
+},
+"crush|internal/ui/AGENTS.md|189|applyInfoColumnVisibility": {
+"label": "right",
+"drawn_for": "rule"
+},
+"crush|AGENTS.md|224|quickStyle": {
+"label": "right",
+"drawn_for": "rule"
+},
+"crush|AGENTS.md|224|CharmtonePantera": {
+"label": "right",
+"drawn_for": "rule"
+},
+"crush|internal/ui/AGENTS.md|234|TotalHeight": {
+"label": "right",
+"drawn_for": "rule"
+},
+"crush|README.md|548|AttachedClients": {
+"label": "right",
+"drawn_for": "rule"
+},
+"crush|AGENTS.md|249|ThemeForProvider": {
+"label": "right",
+"drawn_for": "rule"
+},
+"crush|internal/ui/AGENTS.md|109|MessageItem": {
+"label": "wrong",
+"drawn_for": "rule"
+},
+"codex|codex-rs/docs/protocol_v1.md|73|Op::UserInputAnswer": {
+"label": "right",
+"drawn_for": "rule"
+},
+"codex|codex-rs/tools/README.md|16|ToolExecutor": {
+"label": "right",
+"drawn_for": "rule"
+},
+"codex|codex-rs/memories/README.md|23|write/templates/memories/stage_one_system.md": {
+"label": "right",
+"drawn_for": "rule"
+},
+"codex|codex-rs/tools/README.md|10|LoadableToolSpec": {
+"label": "right",
+"drawn_for": "rule"
+},
+"codex|codex-rs/exec-server/README.md|520|run_remote_environment()": {
+"label": "right",
+"drawn_for": "rule"
+},
+"codex|codex-rs/execpolicy/README.md|43|host_executable()": {
+"label": "right",
+"drawn_for": "rule"
+},
+"codex|scripts/codex_package/README.md|3|scripts/build_codex_package.py": {
+"label": "right",
+"drawn_for": "rule"
+},
+"codex|sdk/typescript/README.md|36|runStreamed()": {
+"label": "right",
+"drawn_for": "rule"
+},
+"codex|sdk/python/docs/faq.md|57|TextInput": {
+"label": "right",
+"drawn_for": "rule"
+},
+"codex|codex-rs/skills/src/assets/samples/openai-docs/references/upgrade-guide.md|22|references/upgrading-to-gpt-6-astra.md": {
+"label": "right",
+"drawn_for": "rule"
+},
+"codex|codex-rs/http-client/README.md|98|RouteAwareClientPool": {
+"label": "right",
+"drawn_for": "rule"
+},
+"codex|sdk/python/docs/api-reference.md|304|LocalImageInput": {
+"label": "right",
+"drawn_for": "rule"
+},
+"codex|sdk/python/docs/api-reference.md|408|retry_on_overload(...)": {
+"label": "right",
+"drawn_for": "rule"
+},
+"codex|sdk/typescript/README.md|100|resumeThread()": {
+"label": "right",
+"drawn_for": "rule"
+},
+"codex|codex-rs/message-board-mcp/README.md|121|launch_in_memory()": {
+"label": "right",
+"drawn_for": "rule"
+},
+"codex|codex-rs/mxc-sandbox/README.md|73|create_command_args()": {
+"label": "right",
+"drawn_for": "rule"
+},
+"codex|sdk/python/docs/api-reference.md|409|is_retryable_error(exc)": {
+"label": "right",
+"drawn_for": "rule"
+},
+"codex|sdk/python/docs/faq.md|159|retry_on_overload(...)": {
+"label": "right",
+"drawn_for": "rule"
+},
+"codex|codex-rs/process-hardening/README.md|3|pre_main_hardening()": {
+"label": "right",
+"drawn_for": "rule"
+},
+"codex|codex-rs/utils/stream-parser/README.md|14|strip_citations(...)": {
+"label": "right",
+"drawn_for": "rule"
+},
+"codex|sdk/python/docs/getting-started.md|68|TextInput(...)": {
+"label": "right",
+"drawn_for": "rule"
+},
+"codex|sdk/python/docs/api-reference.md|232|CodexError": {
+"label": "right",
+"drawn_for": "rule"
+},
+"codex|codex-rs/app-server/README.md|983|canEdit": {
+"label": "right",
+"drawn_for": "rule"
+},
+"codex|codex-rs/utils/pty/README.md|7|SpawnedProcess": {
+"label": "right",
+"drawn_for": "rule"
+},
+"codex|sdk/python/docs/api-reference.md|354|ExternalMessage": {
+"label": "right",
+"drawn_for": "rule"
+},
+"codex|codex-rs/skills/src/assets/samples/create-statusline/SKILL.md|20|preserveWhitespace": {
+"label": "right",
+"drawn_for": "rule"
+},
+"codex|codex-rs/utils/pty/README.md|8|SpawnedProcess": {
+"label": "right",
+"drawn_for": "rule"
+},
+"codex|codex-rs/app-server/README.md|367|experimentalApi": {
+"label": "right",
+"drawn_for": "rule"
+},
+"colab|docs/development-plan.md|744|sizeof(x)": {
+"label": "wrong",
+"drawn_for": "rule"
+}
+}
