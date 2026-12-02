@@ -133,7 +133,11 @@ pub const SCHEMA_VERSION: u32 = 1;
 /// - v5: Rust is read by rust-analyzer's parser. Indexes built before this
 ///   hold tree-sitter-rust's partial reads of macro-heavy files, and its
 ///   docstrings, `async`/`static`/test flags, call names and dispatch edges.
-pub const EXTRACTOR_VERSION: u32 = 5;
+/// - v6: a Rust `impl` item and a Go method are qualified by the type that
+///   owns them (`Database::health`, `UI::Update`). Before this they carried
+///   only their module path, so `EdgeKind::as_str` was one of six `as_str`
+///   and a `qualified_name` hint could not tell them apart.
+pub const EXTRACTOR_VERSION: u32 = 6;
 
 /// Additive schema migrations applied after CREATE TABLE IF NOT EXISTS.
 ///

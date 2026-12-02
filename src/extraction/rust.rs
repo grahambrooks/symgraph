@@ -39,6 +39,7 @@ pub(super) fn extract(path: &Path, content: &str) -> ExtractionResult {
         content,
         lines: LineIndex::new(content),
         node_stack: vec![FILE_NODE_ID],
+        impl_owners: Vec::new(),
         next_id: FILE_NODE_ID + 1,
         file_is_test: file.is_test,
         file_is_generated: file.is_generated,
@@ -200,6 +201,17 @@ fn callee_name(mut callee: ast::Expr) -> Option<String> {
     }
 }
 
+/// The type an `impl` block's items belong to: `Database` for
+/// `impl Database`, `impl Render for Database` and `impl<T> crate::db::Database<T>`.
+/// A self type that is not a path (`&T`, `[T]`, `(A, B)`, `dyn Trait`) names
+/// no one type, so its items keep their unowned names.
+fn impl_owner(node: &SyntaxNode) -> Option<String> {
+    match ast::Impl::cast(node.clone())?.self_ty()? {
+        ast::Type::PathType(path) => last_segment(&path.path()?),
+        _ => None,
+    }
+}
+
 /// The last segment's name of a path: `Variant` of `Kind::Variant`.
 fn last_segment(path: &ast::Path) -> Option<String> {
     Some(path.segment()?.name_ref()?.syntax().text().to_string())
@@ -212,6 +224,9 @@ struct RustExtraction<'a> {
     lines: LineIndex,
     /// Ids of the symbols enclosing the current node, the file outermost.
     node_stack: Vec<i64>,
+    /// Self types of the `impl` blocks enclosing the current node, each with
+    /// the `node_stack` depth it was met at (see [`qualified_name`]).
+    impl_owners: Vec<(usize, String)>,
     next_id: i64,
     file_is_test: bool,
     file_is_generated: bool,
@@ -225,6 +240,7 @@ impl RustExtraction<'_> {
         enum Work {
             Visit(SyntaxNode),
             PopStack,
+            PopOwner,
         }
         let mut work = vec![Work::Visit(root)];
         while let Some(item) = work.pop() {
@@ -233,13 +249,24 @@ impl RustExtraction<'_> {
                     self.node_stack.pop();
                     continue;
                 }
+                Work::PopOwner => {
+                    self.impl_owners.pop();
+                    continue;
+                }
                 Work::Visit(node) => node,
             };
             match node.kind() {
                 K::USE => self.import(&node),
                 // Rust declares what a type implements on the impl block,
-                // not on the type.
-                K::IMPL => self.trait_impl(&node),
+                // not on the type. The block also owns its items: they are
+                // qualified by its self type.
+                K::IMPL => {
+                    self.trait_impl(&node);
+                    if let Some(owner) = impl_owner(&node) {
+                        self.impl_owners.push((self.node_stack.len(), owner));
+                        work.push(Work::PopOwner);
+                    }
+                }
                 _ => {}
             }
             if let Some((kind, name)) = symbol_of(&node) {
@@ -278,7 +305,12 @@ impl RustExtraction<'_> {
         self.next_id += 1;
         let symbol = Node::builder(kind, name.clone(), self.file_path.clone(), Language::Rust)
             .id(symbol_id)
-            .qualified_name(qualified_name(&self.result.nodes, &self.node_stack, &name))
+            .qualified_name(qualified_name(
+                &self.result.nodes,
+                &self.node_stack,
+                &self.impl_owners,
+                &name,
+            ))
             .span(start_row + 1, end_row + 1, start_col, end_col)
             .signature(signature_of(text, kind))
             .visibility(visibility)
@@ -519,6 +551,40 @@ mod tests {
             .iter()
             .find(|n| n.name == name)
             .unwrap_or_else(|| panic!("no symbol {name}"))
+    }
+
+    fn qualified<'r>(result: &'r ExtractionResult, name: &str) -> Vec<&'r str> {
+        result
+            .nodes
+            .iter()
+            .filter(|n| n.name == name)
+            .filter_map(|n| n.qualified_name.as_deref())
+            .collect()
+    }
+
+    #[test]
+    fn impl_items_are_qualified_by_their_self_type() {
+        let r = extract_str(
+            "struct Db;\n\
+             impl Db { fn health(&self) { fn helper() {} } const LIMIT: u32 = 1; }\n\
+             impl std::fmt::Display for Db { fn fmt(&self) {} }\n\
+             impl<T> crate::db::Wrapper<T> { fn get(&self) {} }\n\
+             mod tests { impl super::Db { fn seed() {} } }\n\
+             trait Render { fn render(&self) {} }\n\
+             impl<T> Render for &T { fn shown(&self) {} }\n",
+        );
+        assert_eq!(qualified(&r, "health"), ["Db::health"]);
+        assert_eq!(qualified(&r, "helper"), ["Db::health::helper"]);
+        assert_eq!(qualified(&r, "LIMIT"), ["Db::LIMIT"]);
+        assert_eq!(qualified(&r, "fmt"), ["Db::fmt"]);
+        assert_eq!(qualified(&r, "get"), ["Wrapper::get"]);
+        assert_eq!(qualified(&r, "seed"), ["tests::Db::seed"]);
+        assert_eq!(qualified(&r, "render"), ["Render::render"]);
+        // `&T` names no one type: the item keeps its unowned name.
+        assert_eq!(qualified(&r, "shown"), ["shown"]);
+        // Items after an impl block are not owned by it.
+        let r = extract_str("struct A;\nimpl A { fn a() {} }\nfn free() {}\n");
+        assert_eq!(qualified(&r, "free"), ["free"]);
     }
 
     fn refs(result: &ExtractionResult, kind: EdgeKind) -> Vec<&str> {

@@ -242,7 +242,7 @@ impl<'a> ExtractionContext<'a> {
         let is_test = self.file_is_test || self.is_test_symbol(&node, &name, kind);
         let symbol = Node::builder(kind, name.clone(), self.file_path.clone(), self.language)
             .id(self.next_id)
-            .qualified_name(self.build_qualified_name(&name))
+            .qualified_name(self.build_qualified_name(&node, &name))
             .span(
                 start.row as u32 + 1,
                 end.row as u32 + 1,
@@ -456,8 +456,38 @@ impl<'a> ExtractionContext<'a> {
         false
     }
 
-    fn build_qualified_name(&self, name: &str) -> Option<String> {
-        qualified_name(&self.result.nodes, &self.node_stack, name)
+    fn build_qualified_name(&self, node: &tree_sitter::Node, name: &str) -> Option<String> {
+        let owners: Vec<(usize, String)> = self
+            .method_owner(node)
+            .map(|owner| (self.node_stack.len(), owner))
+            .into_iter()
+            .collect();
+        qualified_name(&self.result.nodes, &self.node_stack, &owners, name)
+    }
+
+    /// The type a method declared outside its type's body belongs to: a Go
+    /// method's receiver type, `UI` in `func (m *UI) Update()` and `Server`
+    /// in `func (s Server[T]) Run()`.
+    fn method_owner(&self, node: &tree_sitter::Node) -> Option<String> {
+        if self.language != Language::Go || node.kind() != "method_declaration" {
+            return None;
+        }
+        let receiver = node.child_by_field_name("receiver")?;
+        let mut cursor = receiver.walk();
+        let param = receiver
+            .named_children(&mut cursor)
+            .find(|c| c.kind() == "parameter_declaration")?;
+        let mut ty = param.child_by_field_name("type")?;
+        loop {
+            ty = match ty.kind() {
+                "pointer_type" | "parenthesized_type" => ty.named_child(0)?,
+                "generic_type" => ty.child_by_field_name("type")?,
+                "type_identifier" => {
+                    return Some(self.get_node_text(&ty)).filter(|t| !t.is_empty());
+                }
+                _ => return None,
+            };
+        }
     }
 
     /// Emit `Extends` / `Implements` edges for a type declaration.
@@ -765,13 +795,28 @@ impl FileStart {
 
 /// A symbol's name qualified by the symbols enclosing it (`stack`, outermost
 /// first; the file is left out): `outer::inner::name`.
-fn qualified_name(nodes: &[Node], stack: &[i64], name: &str) -> Option<String> {
+///
+/// `owners` are types that own the symbols below them without being symbols
+/// that enclose them: a Rust `impl` block's self type, a Go method's
+/// receiver. Each is paired with the depth of `stack` it was met at and is
+/// spliced in after that many entries, so `impl Database { fn health }` inside
+/// `mod db` qualifies as `db::Database::health`.
+fn qualified_name(
+    nodes: &[Node],
+    stack: &[i64],
+    owners: &[(usize, String)],
+    name: &str,
+) -> Option<String> {
     let mut parts = Vec::new();
-    for &parent_id in stack {
+    let mut owners = owners.iter().peekable();
+    for (depth, &parent_id) in stack.iter().enumerate() {
         if let Some(parent) = nodes.iter().find(|n| n.id == parent_id)
             && parent.kind != NodeKind::File
         {
             parts.push(parent.name.clone());
+        }
+        while let Some((_, owner)) = owners.next_if(|(at, _)| *at == depth + 1) {
+            parts.push(owner.clone());
         }
     }
     parts.push(name.to_string());
@@ -1328,6 +1373,35 @@ func helper(x int) int {
         let result = extractor.extract_file("test.go", code);
         assert!(result.nodes.iter().any(|n| n.name == "main"));
         assert!(result.nodes.iter().any(|n| n.name == "helper"));
+    }
+
+    #[test]
+    fn test_go_methods_are_qualified_by_their_receiver() {
+        let mut extractor = Extractor::new();
+        let code = r#"
+type UI struct{}
+
+func (m *UI) Update() {}
+
+func (s Server[T]) Run() {}
+
+func (UI) View() {}
+
+func Free() {}
+"#;
+        let result = extractor.extract_file("test.go", code);
+        let qualified = |name: &str| {
+            result
+                .nodes
+                .iter()
+                .find(|n| n.name == name)
+                .and_then(|n| n.qualified_name.clone())
+                .unwrap_or_else(|| panic!("no symbol {name}"))
+        };
+        assert_eq!(qualified("Update"), "UI::Update");
+        assert_eq!(qualified("Run"), "Server::Run");
+        assert_eq!(qualified("View"), "UI::View");
+        assert_eq!(qualified("Free"), "Free");
     }
 
     #[test]
