@@ -10,12 +10,11 @@
 # Fail on anything with a filed advisory. Add an `ignore = ["RUSTSEC-..."]`
 # entry with a comment when a finding is genuinely not exploitable here.
 yanked = "deny"
-ignore = [
-  # chrono is unmaintained (all versions); it arrives only transitively via
-  # rmcp and schemars, with no maintained release to move to. Not a
-  # vulnerability. Drop this once rmcp/schemars switch to jiff or time.
-  { id = "RUSTSEC-2026-0543", reason = "transitive via rmcp/schemars; unmaintained, not vulnerable" },
-]
+# Report unmaintained crates only when we depend on them directly; a
+# transitive one (e.g. chrono via rmcp/schemars) is out of our hands. This is
+# the default from cargo-deny 0.22, pinned so older versions agree.
+unmaintained = "workspace"
+ignore = []
 
 [licenses]
 # symgraph ships MIT. These are the permissive licenses compatible with
