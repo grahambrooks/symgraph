@@ -62,6 +62,10 @@ pub fn present<T: Serialize + Render>(value: &T, format: Format) -> Result<Strin
 #[derive(Serialize)]
 pub struct SymbolLocation {
     pub kind: String,
+    /// The definition's qualified name (`EdgeKind::as_str`), which names it
+    /// unambiguously when passed back as the symbol.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub qualified_name: Option<String>,
     pub file: String,
     pub line: u32,
 }
@@ -70,6 +74,7 @@ impl From<&Node> for SymbolLocation {
     fn from(n: &Node) -> Self {
         SymbolLocation {
             kind: n.kind.as_str().to_string(),
+            qualified_name: n.qualified_name.clone().filter(|q| q.contains("::")),
             file: n.file_path.clone(),
             line: n.start_line,
         }
@@ -113,11 +118,18 @@ impl Resolution {
         }
         let mut out = format!(
             "\n> **Ambiguous:** {} definitions share this name; showing the first. \
-             Narrow it with `file` or `qualified_name`.\n",
+             Narrow it with `file`, or pass a qualified name as the symbol \
+             (`Type::name`).\n",
             self.candidates
         );
         for alt in &self.alternatives {
-            out.push_str(&format!("> - {} at {}:{}\n", alt.kind, alt.file, alt.line));
+            match &alt.qualified_name {
+                Some(q) => out.push_str(&format!(
+                    "> - {} `{}` at {}:{}\n",
+                    alt.kind, q, alt.file, alt.line
+                )),
+                None => out.push_str(&format!("> - {} at {}:{}\n", alt.kind, alt.file, alt.line)),
+            }
         }
         if self.candidates > self.alternatives.len() + 1 {
             out.push_str(&format!(
@@ -1261,17 +1273,28 @@ mod tests {
         let r = Resolution {
             candidates: 9,
             ambiguous: true,
-            alternatives: vec![SymbolLocation {
-                kind: "function".into(),
-                file: "src/b.rs".into(),
-                line: 7,
-            }],
+            alternatives: vec![
+                SymbolLocation {
+                    kind: "function".into(),
+                    qualified_name: None,
+                    file: "src/b.rs".into(),
+                    line: 7,
+                },
+                SymbolLocation {
+                    kind: "function".into(),
+                    qualified_name: Some("EdgeKind::as_str".into()),
+                    file: "src/types.rs".into(),
+                    line: 155,
+                },
+            ],
         };
         let note = r.note();
         assert!(note.contains("9 definitions share this name"));
         assert!(note.contains("src/b.rs:7"));
-        // 9 total, 1 shown, 1 chosen => 7 unlisted.
-        assert!(note.contains("7 more"), "note was: {}", note);
+        // A qualified name is offered as the way to name that definition.
+        assert!(note.contains("function `EdgeKind::as_str` at src/types.rs:155"));
+        // 9 total, 2 shown, 1 chosen => 6 unlisted.
+        assert!(note.contains("6 more"), "note was: {}", note);
     }
 
     // --- callers ----------------------------------------------------------

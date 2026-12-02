@@ -28,6 +28,15 @@ fetching a declaration through `definition` cost 64% more than the `grep -n` +
 
 ### Added
 
+- **A qualified name works as the symbol.** `definition EdgeKind::as_str`,
+  `callers crate::db::Database::health`, `impact model.NewUI`: every tool that
+  takes a symbol picks the one definition a qualified name points to (`::`,
+  `.` or `#`; a trailing `()` and a leading `crate`/`self`/`super` are
+  dropped). It matches when it is a suffix of the definition's file module
+  path plus its qualified name, so `Other::as_str` finds nothing rather than
+  any `as_str`. Bare names resolve as before, and when one is ambiguous the
+  note lists each alternative's qualified name to pass back.
+
 - **`symgraph-grep` / `symgraph grep <pattern>`**: a text search over the indexed
   files whose hits come back grouped under the declaration holding them (kind,
   name, line span), so the next step is an exact read. Regex or `literal`,

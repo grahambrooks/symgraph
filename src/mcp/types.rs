@@ -45,7 +45,9 @@ pub struct SearchRequest {
 /// hierarchy, implementations)
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 pub struct SymbolRequest {
-    #[schemars(description = "Function/method/class name")]
+    #[schemars(
+        description = "Function/method/class name, or a qualified name that picks one definition (`Type::method`, `module::function`, `pkg.Func`)"
+    )]
     pub symbol: String,
     #[schemars(
         description = "Disambiguate: only consider the definition in this file (repo-relative path). Use when the result reports ambiguous=true."
@@ -73,7 +75,9 @@ pub struct SymbolRequest {
 /// Request for the impact tool (symbol + coupling-breakdown options)
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 pub struct ImpactRequest {
-    #[schemars(description = "Function/method/class/struct name")]
+    #[schemars(
+        description = "Function/method/class/struct name, or a qualified name that picks one definition (`Type::method`, `module::function`, `pkg.Func`)"
+    )]
     pub symbol: String,
     #[schemars(description = "Disambiguate: only consider the definition in this file")]
     pub file: Option<String>,
@@ -118,7 +122,9 @@ pub struct FileRequest {
 /// Request for definition tool with context options
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 pub struct DefinitionRequest {
-    #[schemars(description = "Function/method/class name")]
+    #[schemars(
+        description = "Function/method/class name, or a qualified name that picks one definition (`Type::method`, `module::function`, `pkg.Func`)"
+    )]
     pub symbol: String,
     #[schemars(description = "Disambiguate: only consider the definition in this file")]
     pub file: Option<String>,
@@ -288,7 +294,7 @@ pub struct DiffImpactRequest {
 /// Request for blame tool
 #[derive(Debug, Deserialize, schemars::JsonSchema)]
 pub struct BlameRequest {
-    #[schemars(description = "Symbol name to blame")]
+    #[schemars(description = "Symbol name to blame, or a qualified name (`Type::method`)")]
     pub symbol: String,
     #[schemars(description = "Disambiguate: only consider the definition in this file")]
     pub file: Option<String>,

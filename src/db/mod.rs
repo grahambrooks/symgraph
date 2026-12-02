@@ -182,6 +182,86 @@ impl SymbolHint {
     }
 }
 
+/// `base_sql` (whose arguments are `args`, numbered from 1) narrowed by `hint`.
+fn with_hint(base_sql: &str, mut args: Vec<String>, hint: &SymbolHint) -> (String, Vec<String>) {
+    let mut where_sql = base_sql.to_string();
+    if let Some(file) = &hint.file {
+        args.push(file.clone());
+        where_sql.push_str(&format!(" AND file_path = ?{}", args.len()));
+    }
+    if let Some(qualified) = &hint.qualified_name {
+        args.push(qualified.clone());
+        where_sql.push_str(&format!(" AND qualified_name = ?{}", args.len()));
+    }
+    (where_sql, args)
+}
+
+/// The segments of a qualified symbol path, or `None` when `name` is not one.
+///
+/// `::`, `.` and `#` all separate (`Database::health`, `pkg.Func`,
+/// `Class#method`); a trailing `()` is dropped, and so is a leading `crate`,
+/// `self` or `super`, which name the current crate or module rather than a
+/// segment of the path. Every segment must be an identifier, so an expression
+/// or a file path (`src/main.rs`) is not a qualified path. At least two must
+/// remain. Only names that match no symbol exactly get this far, so a file
+/// node's own name (`Cargo.toml`) still resolves as itself.
+fn qualified_path(name: &str) -> Option<Vec<String>> {
+    let name = name.trim();
+    let name = name.strip_suffix("()").unwrap_or(name);
+    let normalized = name.replace(['.', '#'], "::");
+    let mut segments: Vec<String> = normalized.split("::").map(str::to_string).collect();
+    while segments
+        .first()
+        .is_some_and(|s| matches!(s.as_str(), "crate" | "self" | "super"))
+    {
+        segments.remove(0);
+    }
+    let is_identifier = |s: &String| {
+        s.chars()
+            .next()
+            .is_some_and(|c| c.is_alphabetic() || c == '_')
+            && s.chars()
+                .all(|c| c.is_alphanumeric() || c == '_' || c == '$')
+    };
+    (segments.len() >= 2 && segments.iter().all(is_identifier)).then_some(segments)
+}
+
+/// Whether `path` names the symbol with qualified name `qualified` declared in
+/// `file`: whether `path` is a suffix of the symbol's full path, its file's
+/// module path followed by its qualified name.
+///
+/// The module path is the file's directories, then its stem unless the stem
+/// only marks a directory's module (`mod`, `lib`, `main`, `index`,
+/// `__init__`). Both with and without the stem are tried, because a file is a
+/// module of its own in Rust, Python and JavaScript (`grep::grep` in
+/// `src/ops/grep.rs`) but not in Go or Java, whose package is the directory
+/// (`model.NewUI` in `internal/ui/model/ui.go`). So `Database::health`,
+/// `db::Database::health` and `crate::db::Database::health` all name
+/// `Database::health` in `src/db/mod.rs`; `health` alone is not a path, and
+/// `Other::health` names nothing there.
+fn path_names_symbol(path: &[String], qualified: &str, file: &str) -> bool {
+    let mut dirs: Vec<&str> = file.split('/').collect();
+    let file_name = dirs.pop().unwrap_or_default();
+    let stem = file_name.split('.').next().unwrap_or_default();
+    let symbol: Vec<&str> = qualified.split("::").collect();
+    let ends_with = |prefix: &[&str]| {
+        let full: Vec<&str> = prefix.iter().chain(&symbol).copied().collect();
+        full.len() >= path.len()
+            && full[full.len() - path.len()..]
+                .iter()
+                .zip(path)
+                .all(|(a, b)| *a == b)
+    };
+    if ends_with(&dirs) {
+        return true;
+    }
+    if matches!(stem, "mod" | "lib" | "main" | "index" | "__init__") {
+        return false;
+    }
+    dirs.push(stem);
+    ends_with(&dirs)
+}
+
 /// A symbol name resolved to one definition, carrying enough context for the
 /// caller to say how confident that resolution was.
 #[derive(Debug, Clone)]
@@ -938,18 +1018,51 @@ impl Database {
     /// this rather than [`Database::find_node_by_name`]: `candidates > 1` means
     /// the name was ambiguous and the chosen definition is only the
     /// highest-preference one, not the only one.
+    ///
+    /// `name` is a symbol's name, or a qualified path to one when no symbol
+    /// has that name: `Database::health`, `EdgeKind::as_str()`, `pkg.Func`,
+    /// `crate::db::Database::health`. A path matches a symbol when it is a
+    /// suffix of the symbol's file module path followed by its qualified name
+    /// (see [`path_names_symbol`]); its last segment alone never matches.
     pub fn resolve_symbol(&self, name: &str, hint: &SymbolHint) -> Result<Option<SymbolMatch>> {
-        let mut where_sql = String::from("name = ?1");
-        let mut args: Vec<&dyn rusqlite::ToSql> = vec![&name];
-        if let Some(file) = &hint.file {
-            args.push(file);
-            where_sql.push_str(&format!(" AND file_path = ?{}", args.len()));
+        let (where_sql, args) = with_hint("name = ?1", vec![name.to_string()], hint);
+        if let Some(found) = self.ranked_match(&where_sql, &args)? {
+            return Ok(Some(found));
         }
-        if let Some(qualified) = &hint.qualified_name {
-            args.push(qualified);
-            where_sql.push_str(&format!(" AND qualified_name = ?{}", args.len()));
+        let Some(path) = qualified_path(name) else {
+            return Ok(None);
+        };
+        let last = path.last().cloned().unwrap_or_default();
+        let (where_sql, args) = with_hint("name = ?1", vec![last], hint);
+        let mut stmt = self.conn.prepare(&format!(
+            "SELECT id, name, qualified_name, file_path FROM nodes WHERE {where_sql}"
+        ))?;
+        let rows = stmt.query_map(rusqlite::params_from_iter(&args), |row| {
+            Ok((
+                row.get::<_, i64>(0)?,
+                row.get::<_, String>(1)?,
+                row.get::<_, Option<String>>(2)?,
+                row.get::<_, String>(3)?,
+            ))
+        })?;
+        let mut ids = Vec::new();
+        for row in rows {
+            let (id, name, qualified, file) = row?;
+            if path_names_symbol(&path, qualified.as_deref().unwrap_or(&name), &file) {
+                ids.push(id.to_string());
+            }
         }
+        if ids.is_empty() {
+            return Ok(None);
+        }
+        self.ranked_match(&format!("id IN ({})", ids.join(",")), &[])
+    }
 
+    /// The preferred node matching `where_sql`, with how many matched and the
+    /// next few as alternatives.
+    fn ranked_match(&self, where_sql: &str, args: &[String]) -> Result<Option<SymbolMatch>> {
+        let args: Vec<&dyn rusqlite::ToSql> =
+            args.iter().map(|a| a as &dyn rusqlite::ToSql).collect();
         let candidates: i64 = self.conn.query_row(
             &format!("SELECT COUNT(*) FROM nodes WHERE {}", where_sql),
             args.as_slice(),
@@ -2710,6 +2823,115 @@ mod tests {
         assert_eq!(matched.node.file_path, "src/b.rs");
         assert_eq!(matched.candidates, 1);
         assert!(!matched.is_ambiguous());
+    }
+
+    /// A database holding `(name, qualified name, file)` functions.
+    fn db_with(symbols: &[(&str, &str, &str)]) -> Database {
+        let db = Database::in_memory().unwrap();
+        for &(name, qualified, path) in symbols {
+            db.insert_or_update_file(&mk_file(path)).unwrap();
+            let mut node = create_test_node(name, NodeKind::Function, path);
+            node.qualified_name = Some(qualified.to_string());
+            db.insert_node(&node).unwrap();
+        }
+        db
+    }
+
+    fn resolved_qualified(db: &Database, name: &str) -> Option<(String, String, usize)> {
+        db.resolve_symbol(name, &SymbolHint::default())
+            .unwrap()
+            .map(|m| {
+                (
+                    m.node.qualified_name.unwrap(),
+                    m.node.file_path,
+                    m.candidates,
+                )
+            })
+    }
+
+    /// A qualified path picks the one definition it names, in the forms an
+    /// agent or a doc writes it, and never falls back to the bare name.
+    #[test]
+    fn test_resolve_symbol_accepts_a_qualified_path() {
+        let db = db_with(&[
+            ("as_str", "EdgeKind::as_str", "src/types.rs"),
+            ("as_str", "NodeKind::as_str", "src/types.rs"),
+            ("health", "Database::health", "src/db/mod.rs"),
+            ("resolve", "resolve", "src/db/mod.rs"),
+            ("grep", "grep", "src/ops/grep.rs"),
+            ("NewUI", "NewUI", "internal/ui/model/ui.go"),
+            ("Update", "UI::Update", "internal/ui/model/ui.go"),
+            ("seed", "tests::Database::seed", "src/db/mod.rs"),
+        ]);
+        let edge = Some((
+            "EdgeKind::as_str".to_string(),
+            "src/types.rs".to_string(),
+            1,
+        ));
+        for form in [
+            "EdgeKind::as_str",
+            "EdgeKind::as_str()",
+            "EdgeKind.as_str",
+            "EdgeKind#as_str",
+            "types::EdgeKind::as_str",
+            "crate::types::EdgeKind::as_str",
+        ] {
+            assert_eq!(resolved_qualified(&db, form), edge, "{form}");
+        }
+        // The owner must match: the last segment alone never does.
+        assert_eq!(resolved_qualified(&db, "Other::as_str"), None);
+        assert_eq!(resolved_qualified(&db, "db::as_str"), None);
+        // A bare name is still a plain, ambiguous name lookup.
+        assert_eq!(resolved_qualified(&db, "as_str").unwrap().2, 2);
+        // Module paths: `mod.rs` names its directory's module, other files
+        // their own; Go's package is the directory.
+        assert_eq!(resolved_qualified(&db, "db::resolve").unwrap().0, "resolve");
+        assert_eq!(
+            resolved_qualified(&db, "db::Database::health").unwrap().0,
+            "Database::health"
+        );
+        assert_eq!(resolved_qualified(&db, "mod::resolve"), None);
+        assert_eq!(
+            resolved_qualified(&db, "grep::grep").unwrap().1,
+            "src/ops/grep.rs"
+        );
+        assert_eq!(
+            resolved_qualified(&db, "ops::grep::grep").unwrap().1,
+            "src/ops/grep.rs"
+        );
+        assert_eq!(resolved_qualified(&db, "model.NewUI").unwrap().0, "NewUI");
+        assert_eq!(
+            resolved_qualified(&db, "UI.Update").unwrap().0,
+            "UI::Update"
+        );
+        // A shorter path matches a symbol nested deeper.
+        assert_eq!(
+            resolved_qualified(&db, "Database::seed").unwrap().0,
+            "tests::Database::seed"
+        );
+        // Hints still narrow, and a hint that matches nothing means nothing.
+        let elsewhere = SymbolHint {
+            file: Some("src/nowhere.rs".to_string()),
+            qualified_name: None,
+        };
+        assert!(
+            db.resolve_symbol("Database::health", &elsewhere)
+                .unwrap()
+                .is_none()
+        );
+    }
+
+    #[test]
+    fn test_qualified_path_parsing() {
+        let path = |s: &str| qualified_path(s).map(|p| p.join("/"));
+        assert_eq!(path("A::b").as_deref(), Some("A/b"));
+        assert_eq!(path("super::A::b()").as_deref(), Some("A/b"));
+        assert_eq!(path("pkg.Func").as_deref(), Some("pkg/Func"));
+        assert_eq!(path("plain"), None);
+        assert_eq!(path("crate::b"), None); // one segment once `crate` goes
+        assert_eq!(path("src/main.rs"), None);
+        assert_eq!(path("a.b(c)"), None);
+        assert_eq!(path("A::"), None);
     }
 
     /// A hint that matches nothing resolves to nothing, rather than silently
