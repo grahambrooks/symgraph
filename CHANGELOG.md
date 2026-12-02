@@ -50,6 +50,13 @@ fetching a declaration through `definition` cost 64% more than the `grep -n` +
 
 ### Fixed
 
+- **Rust `impl` items and Go methods are qualified by their owner type.**
+  `impl Database { fn health }` is `Database::health` and
+  `func (m *UI) Update()` is `UI::Update`; before, both carried only their
+  module path, so this repository's six `as_str` methods were all `as_str`
+  and a `qualified_name` hint could not pick one. Indexes are rebuilt on
+  first use (extractor version 6).
+
 - **A spawned git no longer inherits `GIT_DIR` and its relatives.** Under a
   pre-push hook in a worktree, the export test fixture's `git init`
   re-initialized the real repository as bare. `symgraph export` run from a
