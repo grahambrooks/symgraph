@@ -17,7 +17,7 @@ Quick reference for AI agents working in this Rust MCP server repository.
 **Core Concepts**:
 - **Node**: Code symbol (function, class, method, struct, etc.)
 - **Edge**: Relationship (calls, contains, imports, extends, implements)
-- **Graph**: Stored in SQLite `.symgraph/index.db`
+- **Graph**: Stored in SQLite, by default at `<git-common-dir>/symgraph/index.db` (`symgraph where` prints the path; README § Index Storage has the lookup order)
 
 **Key Features**: Fast symbol search, impact analysis, call graph navigation, AI context building
 
@@ -37,7 +37,7 @@ Quick reference for AI agents working in this Rust MCP server repository.
 
 **Key Dependencies**: `rmcp` (MCP), `ra_ap_syntax` (Rust parsing), `tree-sitter` (other languages), `rusqlite` (DB), `axum` (HTTP), `ignore` (file walking)
 
-**Database**: `.symgraph/index.db` with tables: `files`, `nodes`, `edges`, `unresolved_refs`
+**Database**: `index.db` (location resolved in `src/cli/db_utils.rs`: `--db` / `SYMGRAPH_DB`, then the `SYMGRAPH_STORAGE` strategy (`git` / `cache` / `local`), else auto: an existing `.symgraph/` for back-compat, then `<git-common-dir>/symgraph/` in a git repo or an OS cache dir outside one) with tables: `files`, `nodes`, `edges`, `unresolved_refs`
 Indexes on: `nodes(name)`, `edges(source_id)`, `edges(target_id)`, `files(path)`
 
 **Languages**: Rust, TypeScript/JavaScript, Python, Go, Java, C, C++
@@ -93,7 +93,7 @@ type since extractor v6.
 **Debug**:
 - `RUST_LOG=debug cargo run -- index .`
 - `cargo test test_name -- --nocapture`
-- `sqlite3 .symgraph/index.db "SELECT COUNT(*) FROM nodes"`
+- `sqlite3 "$(symgraph where | awk '/Index path/{print $3}')" "SELECT COUNT(*) FROM nodes"`
 
 **Release**: `make release` tags origin/main with today's date (YYYY.M.D, incremented if taken) and pushes only the tag; nothing is bumped or committed locally. The release workflow stamps the version, builds and publishes artifacts, and merges a PR bumping Cargo.toml and the formula (release-extras stamps the bundle manifest.json). Use `make release-dry` to preview.
 
