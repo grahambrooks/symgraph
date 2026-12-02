@@ -105,8 +105,10 @@ never read `shown` as the total.
 **Ambiguity.** Resolution is name-based. When several definitions share a name:
 
 ```
-> **Ambiguous:** 7 definitions share this name; showing the first.
-> Narrow it with `file` or `qualified_name`.
+> **Ambiguous:** 6 definitions share this name; showing the first. Narrow it
+> with `file`, or pass a qualified name as the symbol (`Type::name`).
+> - function `NodeKind::as_str` at src/types.rs:39
+> - function `EdgeKind::as_str` at src/types.rs:155
 ```
 
 Narrow it and re-run — the numbers change substantially:
@@ -114,9 +116,15 @@ Narrow it and re-run — the numbers change substantially:
 ```sh
 symgraph callers new                          # 84 callers, across 7 definitions
 symgraph callers new --file src/graph/mod.rs  # 22 — the ones that are real
+symgraph definition EdgeKind::as_str          # the one `as_str` you meant
 ```
 
-`--file` and `--qualified-name` work on every symbol command.
+**Qualified names pick one definition.** Pass `Type::method`,
+`module::function` or `pkg.Func` as the symbol to any symbol command: the
+owner must match, so `Other::as_str` finds nothing rather than some other
+`as_str`. A trailing `()` and a leading `crate::`, `self::` or `super::` are
+fine, so a name copied from code or docs works as written. `--file` and
+`--qualified-name` also work on every symbol command.
 
 ## Recipes
 

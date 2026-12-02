@@ -57,6 +57,12 @@ Add new: Edit `src/extraction/languages.rs`
 - `symgraph-status`: Index health
 - `symgraph-reindex {files?}`: Refresh index
 
+A `symbol` can be a qualified name (`Database::health`, `EdgeKind::as_str()`,
+`crate::db::Database::health`, `pkg.Func`) to pick one of several same-named
+definitions; the owner must match (`resolve_symbol` and `path_names_symbol` in
+`src/db/mod.rs`). Rust `impl` items and Go methods are qualified by their owner
+type since extractor v6.
+
 ## Development Guidelines
 
 **Workflow**: Test → Change → `make check` (format, lint, test — the CI check job; `make check-all` adds lean build and supply chain) → Commit

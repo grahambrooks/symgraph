@@ -157,7 +157,9 @@ if it changes), use symgraph rather than grep: its MCP server
 `-references`, `-impact` and `-grep`, and the CLI the same commands. Search
 code text with `symgraph grep <pattern>` instead of `grep -n` then
 `sed -n`: each hit comes back under the declaration holding it, with its
-line span. `symgraph file <path>` gives a file's outline.";
+line span. `symgraph file <path>` gives a file's outline. When a name is
+shared, pass a qualified one as the symbol (`Type::method`,
+`module::function`, `pkg.Func`) to get the definition you mean.";
 
 fn mcp_entry() -> Value {
     json!({"command": "symgraph", "args": ["serve"]})
