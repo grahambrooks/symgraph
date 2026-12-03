@@ -1,5 +1,6 @@
 # Git hooks via prek (https://prek.j178.dev). Install once: make hooks
-# Fast checks on every commit; the full gate (`make check`, the same as CI) before push.
+# Fast checks on every commit; the full gate (`make check`, the same as CI) and
+# CI's supply-chain check (`cargo deny check`) before push.
 #:schema https://www.schemastore.org/prek.json
 
 default_install_hook_types = ["pre-commit", "pre-push"]
@@ -39,4 +40,11 @@ repo = "local"
 hooks = [
   { id = "cargo-fmt", name = "cargo fmt --check", entry = "cargo fmt --all --check", language = "system", pass_filenames = false, types = ["rust"] },
   { id = "make-check", name = "make check", entry = "make check", language = "system", pass_filenames = false, stages = ["pre-push"] },
+  # CI's `deny` job. On every push, not only when the lockfile changes: a crate
+  # gets yanked or a RustSec advisory published after the lockfile was
+  # committed, and CI then fails on whatever is pushed next (a yanked
+  # pin-project-lite 0.2.18 failed docs-only pushes). Needs `cargo install cargo-deny`.
+  { id = "cargo-deny", name = "cargo deny check", entry = "cargo deny check", language = "system", pass_filenames = false, always_run = true, stages = ["pre-push"] },
+  # And at commit, when a change touches the dependencies themselves.
+  { id = "cargo-deny-deps", name = "cargo deny check (dependency change)", entry = "cargo deny check", language = "system", pass_filenames = false, files = '^(Cargo\.(lock|toml)|deny\.toml)$' },
 ]
