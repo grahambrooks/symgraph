@@ -753,7 +753,7 @@ fn scan_signature(root: &str) -> (usize, i64) {
 // ---------------------------------------------------------------------------
 
 fn print_version() {
-    println!("{BIN} {}", env!("CARGO_PKG_VERSION"));
+    println!("{BIN} {}", symgraph::build_version());
 }
 
 fn print_usage() {

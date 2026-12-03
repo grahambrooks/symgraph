@@ -714,10 +714,31 @@ impl BinaryCheck {
         }
     }
 
+    /// The version of the first `symgraph` on PATH, the one agents will run:
+    /// this build's own when it is this binary, else what `--version` prints.
+    /// It shows a stale build that the path alone does not (a `cargo install`
+    /// from last week), since an install writes the skill embedded in the
+    /// binary that runs it.
+    fn on_path_version(&self) -> Option<String> {
+        let first = self.on_path.first()?;
+        if self.this.as_ref() == Some(first) {
+            return Some(crate::build_version());
+        }
+        let out = std::process::Command::new(first)
+            .arg("--version")
+            .output()
+            .ok()?;
+        let text = String::from_utf8(out.stdout).ok()?;
+        let version = text.trim().strip_prefix("symgraph ")?.trim();
+        (!version.is_empty()).then(|| version.to_string())
+    }
+
     fn json(&self) -> Value {
         json!({
             "this": self.this,
+            "this_version": crate::build_version(),
             "on_path": self.on_path,
+            "on_path_version": self.on_path_version(),
             "warning": self.warning(),
         })
     }
@@ -947,7 +968,12 @@ fn report_status(
     }
     match binary.on_path.split_first() {
         Some((first, rest)) => {
-            writeln!(out, "symgraph on PATH: {}", first.display())?;
+            match binary.on_path_version() {
+                Some(version) => {
+                    writeln!(out, "symgraph on PATH: {} ({version})", first.display())?
+                }
+                None => writeln!(out, "symgraph on PATH: {}", first.display())?,
+            }
             for other in rest {
                 writeln!(out, "  shadowed: {}", other.display())?;
             }

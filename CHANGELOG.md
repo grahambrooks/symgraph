@@ -28,6 +28,14 @@ fetching a declaration through `definition` cost 64% more than the `grep -n` +
 
 ### Added
 
+- **`symgraph --version` names the commit of a non-release build**
+  (`2026.11.29+d17b6a1`), and `symgraph agent status` shows the version of
+  the `symgraph` on PATH. The CalVer changes only at release, so a stale
+  `cargo install` printed the same version as a fresh one, and `agent install`
+  quietly wrote the old skill embedded in it. Release, crates.io and Homebrew
+  builds print the plain version. `make install` now finds the binary when
+  cargo's target directory is not `target/`.
+
 - **A qualified name works as the symbol.** `definition EdgeKind::as_str`,
   `callers crate::db::Database::health`, `impact model.NewUI`: every tool that
   takes a symbol picks the one definition a qualified name points to (`::`,

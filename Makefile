@@ -45,10 +45,14 @@ deny: ## Supply-chain check (advisories, licenses, sources)
 hooks: ## Install the prek git hooks (pre-commit and pre-push)
 	prek install
 
+# Where cargo puts build output: `target/` unless CARGO_TARGET_DIR or a
+# `build.target-dir` in a cargo config moves it, so ask cargo rather than assume.
+TARGET_DIR = $(shell cargo metadata --format-version 1 --no-deps | sed -E 's/.*"target_directory":"([^"]*)".*/\1/')
+
 # Install to /usr/local/bin. One binary: `symgraph serve` is the MCP server.
 install: build ## Build and install symgraph to /usr/local/bin
 	install -d /usr/local/bin
-	install -m 755 target/release/symgraph /usr/local/bin/symgraph
+	install -m 755 "$(TARGET_DIR)/release/symgraph" /usr/local/bin/symgraph
 	@# Builds before the binaries were merged also installed `symgraph-cli`.
 	@# Remove a leftover so it cannot shadow the real binary on PATH.
 	@rm -f /usr/local/bin/symgraph-cli

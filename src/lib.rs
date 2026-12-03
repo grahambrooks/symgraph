@@ -50,6 +50,18 @@ use anyhow::Result;
 use ignore::WalkBuilder;
 use indicatif::{ProgressBar, ProgressStyle};
 
+/// This build's version: the CalVer from `Cargo.toml`, plus the commit it was
+/// built from when that is not a release (`2026.11.29+9ed479c`; see
+/// `build.rs`). The CalVer alone changes only at release, so two builds of
+/// `main` a week apart would otherwise print the same version.
+pub fn build_version() -> String {
+    let version = env!("CARGO_PKG_VERSION");
+    match option_env!("SYMGRAPH_BUILD_COMMIT") {
+        Some(commit) if !commit.is_empty() => format!("{version}+{commit}"),
+        _ => version.to_string(),
+    }
+}
+
 /// Default ceiling on the size of a file symgraph will parse (2 MiB). Hand-
 /// written source almost never approaches this; generated and minified files
 /// routinely exceed it.
@@ -799,4 +811,22 @@ pub struct IndexingStats {
     pub parse_failures: u64,
     /// Files skipped for exceeding `IndexConfig::max_file_bytes`.
     pub skipped_too_large: u64,
+}
+
+#[cfg(test)]
+mod tests {
+    /// The version is the CalVer, plus `+<commit>` for a non-release build.
+    #[test]
+    fn build_version_is_the_calver_plus_an_optional_commit() {
+        let version = super::build_version();
+        let (calver, commit) = match version.split_once('+') {
+            Some((calver, commit)) => (calver, Some(commit)),
+            None => (version.as_str(), None),
+        };
+        assert_eq!(calver, env!("CARGO_PKG_VERSION"));
+        if let Some(commit) = commit {
+            assert!(commit.len() >= 7, "{version}");
+            assert!(commit.chars().all(|c| c.is_ascii_hexdigit()), "{version}");
+        }
+    }
 }
