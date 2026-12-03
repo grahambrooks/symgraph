@@ -45,22 +45,23 @@ deny: ## Supply-chain check (advisories, licenses, sources)
 hooks: ## Install the prek git hooks (pre-commit and pre-push)
 	prek install
 
-# Where cargo puts build output: `target/` unless CARGO_TARGET_DIR or a
-# `build.target-dir` in a cargo config moves it, so ask cargo rather than assume.
-TARGET_DIR = $(shell cargo metadata --format-version 1 --no-deps | sed -E 's/.*"target_directory":"([^"]*)".*/\1/')
+# Where `cargo install` puts binaries: CARGO_INSTALL_ROOT, else CARGO_HOME,
+# else ~/.cargo, each with /bin.
+CARGO_BIN = $(or $(CARGO_INSTALL_ROOT),$(CARGO_HOME),$(HOME)/.cargo)/bin
 
-# Install to /usr/local/bin. One binary: `symgraph serve` is the MCP server.
-install: build ## Build and install symgraph to /usr/local/bin
-	install -d /usr/local/bin
-	install -m 755 "$(TARGET_DIR)/release/symgraph" /usr/local/bin/symgraph
-	@# Builds before the binaries were merged also installed `symgraph-cli`.
-	@# Remove a leftover so it cannot shadow the real binary on PATH.
-	@rm -f /usr/local/bin/symgraph-cli
-	@echo "Installed symgraph to /usr/local/bin/symgraph"
+# Install with cargo, to ~/.cargo/bin. One binary: `symgraph serve` is the MCP
+# server. Agents run the first `symgraph` on PATH, so say when another one (an
+# old /usr/local/bin install, Homebrew) comes first and would shadow this one.
+install: check ## Build and install symgraph to ~/.cargo/bin (cargo install)
+	cargo install --path . --locked --force
+	@echo "Installed $(CARGO_BIN)/symgraph ($$("$(CARGO_BIN)/symgraph" --version))"
+	@first=$$(command -v symgraph); \
+	if [ "$$first" != "$(CARGO_BIN)/symgraph" ]; then \
+		echo "warning: the first symgraph on PATH is $${first:-none}, not $(CARGO_BIN)/symgraph: agents will run that one"; \
+	fi
 
-uninstall: ## Remove from /usr/local/bin
-	rm -f /usr/local/bin/symgraph /usr/local/bin/symgraph-cli
-	@echo "Removed /usr/local/bin/symgraph"
+uninstall: ## Remove the cargo-installed symgraph
+	cargo uninstall symgraph
 
 clean: ## Remove build artifacts
 	cargo clean
