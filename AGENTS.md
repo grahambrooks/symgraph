@@ -77,7 +77,7 @@ type since extractor v6.
 
 **Testing**: Unit tests in `#[cfg(test)]`, integration in `tests/`, name as `test_<function>_<scenario>`
 
-**Add Language**: Add grammar to `Cargo.toml` → Add to `Language` enum in `types.rs` → Config in `extraction/languages.rs` → Test
+**Add Language**: Add grammar to `Cargo.toml` → Add to `Language` enum in `types.rs` → Config in `extraction/languages.rs` → its extensions in `IndexConfig::default` (`lib.rs`; without them the index skips the files) → bump `EXTRACTOR_VERSION` → Test, including one that indexes a directory
 
 **Add MCP Tool**:
 1. Request type in `mcp/types.rs`
