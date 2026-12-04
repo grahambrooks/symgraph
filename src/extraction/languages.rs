@@ -165,6 +165,7 @@ pub fn get_language(lang: Language) -> Option<TsLanguage> {
         Language::Groovy => Some(tree_sitter_groovy::LANGUAGE.into()),
         Language::Ruby => Some(tree_sitter_ruby::LANGUAGE.into()),
         Language::Bash => Some(tree_sitter_bash::LANGUAGE.into()),
+        Language::Swift => Some(tree_sitter_swift::LANGUAGE.into()),
         _ => None,
     }
 }
@@ -191,6 +192,7 @@ pub fn get_config(lang: Language) -> &'static LanguageConfig {
         Language::Groovy => &GROOVY_CONFIG,
         Language::Ruby => &RUBY_CONFIG,
         Language::Bash => &BASH_CONFIG,
+        Language::Swift => &SWIFT_CONFIG,
         _ => &DEFAULT_CONFIG,
     }
 }
@@ -525,6 +527,43 @@ static BASH_CONFIG: LanguageConfig = LanguageConfig {
     field_types: &[],
     enum_member_types: &[],
     extends_clause_types: &[],
+    implements_clause_types: &[],
+};
+
+/// tree-sitter-swift reads `struct`, `class`, `enum`, `actor` and
+/// `extension` all as `class_declaration`; the extractor tells them apart by
+/// its `declaration_kind` (`swift_kind`). An extension is a class node named
+/// after the type it extends, so its members qualify as `Point::area`.
+///
+/// Properties are left out: a local `let x = f()` is a `property_declaration`
+/// too, and as a node it would become the caller of `f`.
+static SWIFT_CONFIG: LanguageConfig = LanguageConfig {
+    function_types: &["function_declaration"],
+    method_types: &[
+        "init_declaration",
+        "deinit_declaration",
+        "subscript_declaration",
+        "protocol_function_declaration",
+    ],
+    class_types: &["class_declaration"],
+    struct_types: &[],
+    interface_types: &["protocol_declaration"],
+    enum_types: &[],
+    import_types: &["import_declaration"],
+    // `Point(x: 1)` is a call_expression; `Array<Int>()` a constructor.
+    call_types: &["call_expression", "constructor_expression"],
+    type_alias_types: &["typealias_declaration"],
+    constant_types: &[],
+    variable_types: &[],
+    module_types: &[],
+    field_access_types: &[],
+    field_name_field: "",
+    assignment_types: &[],
+    enum_match_types: &[],
+    field_types: &[],
+    enum_member_types: &[],
+    // superclass and protocols alike: `class C: Base, Shape`
+    extends_clause_types: &["inheritance_specifier"],
     implements_clause_types: &[],
 };
 

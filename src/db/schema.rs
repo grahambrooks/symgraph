@@ -137,7 +137,10 @@ pub const SCHEMA_VERSION: u32 = 1;
 ///   owns them (`Database::health`, `UI::Update`). Before this they carried
 ///   only their module path, so `EdgeKind::as_str` was one of six `as_str`
 ///   and a `qualified_name` hint could not tell them apart.
-pub const EXTRACTOR_VERSION: u32 = 6;
+/// - v7: Swift is extracted (tree-sitter-swift). Indexes built before this
+///   list `.swift` files with no symbols, and nothing re-reads them until
+///   they change.
+pub const EXTRACTOR_VERSION: u32 = 7;
 
 /// Additive schema migrations applied after CREATE TABLE IF NOT EXISTS.
 ///

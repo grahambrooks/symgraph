@@ -271,6 +271,7 @@ impl Default for IndexConfig {
                 "scala".to_string(),
                 "groovy".to_string(),
                 "rb".to_string(),
+                "swift".to_string(),
                 "sh".to_string(),
                 "bash".to_string(),
                 "zsh".to_string(),
@@ -279,6 +280,8 @@ impl Default for IndexConfig {
             exclude_dirs: vec![
                 "node_modules".to_string(),
                 "target".to_string(),
+                // SwiftPM's build output and dependency checkouts
+                ".build".to_string(),
                 "dist".to_string(),
                 "build".to_string(),
                 ".git".to_string(),

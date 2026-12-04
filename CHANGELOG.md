@@ -28,6 +28,16 @@ fetching a declaration through `definition` cost 64% more than the `grep -n` +
 
 ### Added
 
+- **Swift** (tree-sitter-swift, MIT): structs, classes, enums, actors,
+  protocols, extensions, functions, `init`/`deinit`/`subscript`, type
+  aliases, imports, inheritance, and calls (`f()`, `self.f()`, `a?.f()`,
+  `Point(x:)`, `Array<Int>()`). An extension's members qualify by the type
+  it extends (`Circle::more`). Properties are not symbols: a local `let` is
+  the same node, and would become a caller. `.swift` joins the default
+  extensions, and SwiftPM's `.build` (dependency checkouts, build output)
+  the excluded folders, beside `target`. The extractor version is 7, so
+  existing indexes rebuild once.
+
 - **`symgraph --version` names the commit of a non-release build**
   (`2026.11.29+d17b6a1`), and `symgraph agent status` shows the version of
   the `symgraph` on PATH. The CalVer changes only at release, so a stale

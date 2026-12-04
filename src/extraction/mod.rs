@@ -218,7 +218,11 @@ impl<'a> ExtractionContext<'a> {
                         let container_id = self.node_stack.last().copied().unwrap_or(1);
                         self.find_import_target(&node, container_id);
                     }
-                    if let Some(kind) = self.config.node_type_to_kind(node_type) {
+                    if let Some(kind) = self
+                        .config
+                        .node_type_to_kind(node_type)
+                        .map(|kind| self.swift_kind(&node, kind))
+                    {
                         let name = self.extract_name(&node, kind);
                         if name.is_empty() {
                             push_children(node, &mut work);
@@ -289,7 +293,49 @@ impl<'a> ExtractionContext<'a> {
         self.find_references(node, symbol_id);
     }
 
+    /// Swift's one `class_declaration` covers `struct`, `class`, `enum`,
+    /// `actor` and `extension`; its `declaration_kind` says which. Structs
+    /// and enums get their own kinds, the rest stay classes.
+    fn swift_kind(&self, node: &tree_sitter::Node, kind: NodeKind) -> NodeKind {
+        if self.language != Language::Swift || node.kind() != "class_declaration" {
+            return kind;
+        }
+        match node
+            .child_by_field_name("declaration_kind")
+            .map(|k| self.get_node_text(&k))
+            .as_deref()
+        {
+            Some("struct") => NodeKind::Struct,
+            Some("enum") => NodeKind::Enum,
+            _ => kind,
+        }
+    }
+
+    /// Swift declarations whose name isn't a plain identifier: `init`,
+    /// `deinit` and `subscript` have none, and an extension names a type
+    /// (`extension Outer.Inner`, `extension Box<Int>`) by its last segment.
+    fn swift_name(&self, node: &tree_sitter::Node) -> Option<String> {
+        match node.kind() {
+            "init_declaration" => Some("init".into()),
+            "deinit_declaration" => Some("deinit".into()),
+            "subscript_declaration" => Some("subscript".into()),
+            "class_declaration" => {
+                let name = node.child_by_field_name("name")?;
+                (name.kind() == "user_type")
+                    .then(|| type_base_name(&self.get_node_text(&name)))
+                    .flatten()
+                    .map(|n| callee_name_from_text(&n))
+            }
+            _ => None,
+        }
+    }
+
     fn extract_name(&self, node: &tree_sitter::Node, _kind: NodeKind) -> String {
+        if self.language == Language::Swift
+            && let Some(name) = self.swift_name(node)
+        {
+            return name;
+        }
         // Try to find name child
         for field_name in &["name", "declarator", "identifier"] {
             if let Some(name_node) = node.child_by_field_name(field_name) {
@@ -710,6 +756,23 @@ impl<'a> ExtractionContext<'a> {
         if self.language == Language::Bash {
             let name = self.get_node_text(&node.child_by_field_name("name")?);
             return (!name.is_empty()).then_some(name);
+        }
+
+        // A Swift call's callee is its first child, unlabelled: `f`,
+        // `self.f`, `a?.f`, `Point`, or a constructor's `Array<Int>`. A
+        // navigation names the member it calls in its suffix.
+        if self.language == Language::Swift {
+            let mut callee = node.named_child(0)?;
+            if callee.kind() == "navigation_expression"
+                && let Some(member) = callee
+                    .child_by_field_name("suffix")
+                    .and_then(|s| s.child_by_field_name("suffix"))
+            {
+                callee = member;
+            }
+            // Generics first: `Box<Foo.Bar>` calls `Box`, not `Bar>`.
+            let base = type_base_name(&self.get_node_text(&callee))?;
+            return Some(callee_name_from_text(&base)).filter(|n| !n.is_empty());
         }
 
         // Look for function name in call expression
@@ -2056,6 +2119,116 @@ main "$@"
         // A caller that knows better says so.
         let result = extractor.extract_file_as("bin/notes", "main() { run; }\n", Language::Bash);
         assert_eq!(shell_calls(&result, "main"), ["run"]);
+    }
+
+    const SWIFT: &str = r#"import Foundation
+
+protocol Shape: AnyObject { func area() -> Double }
+class Base {}
+struct Point { var x: Double }
+enum Kind { case a, b }
+typealias Pair = (Int, Int)
+
+final class Circle: Base, Shape {
+    init(r: Double) { setup() }
+    deinit { teardown() }
+    func area() -> Double {
+        let x = compute()
+        self.bar()
+        a?.b()
+        items.map { $0 }
+        try await x.y()
+        _ = Point(x: 1)
+        _ = Array<Int>()
+        return helper(x)
+    }
+}
+
+extension Outer.Circle { func more() { top() } }
+
+func top() { Circle(r: 1).area() }
+"#;
+
+    /// The calls the symbol with this qualified name makes, by name.
+    fn swift_calls(result: &ExtractionResult, qualified: &str) -> Vec<String> {
+        let id = result
+            .nodes
+            .iter()
+            .find(|n| n.qualified_name.as_deref() == Some(qualified))
+            .unwrap_or_else(|| panic!("no {qualified}: {:?}", result.nodes))
+            .id;
+        result
+            .unresolved_refs
+            .iter()
+            .filter(|r| r.source_node_id == id && r.kind == EdgeKind::Calls)
+            .map(|r| r.reference_name.clone())
+            .collect()
+    }
+
+    #[test]
+    fn test_extract_swift_declarations() {
+        let result = Extractor::new().extract_file("Sources/App/Shapes.swift", SWIFT);
+        assert!(result.errors.is_empty(), "errors: {:?}", result.errors);
+        let symbols: Vec<_> = result
+            .nodes
+            .iter()
+            .filter(|n| n.kind != NodeKind::File)
+            .map(|n| (n.kind, n.qualified_name.clone().unwrap_or_default()))
+            .collect();
+        let has = |kind, name: &str| symbols.contains(&(kind, name.to_string()));
+        assert!(has(NodeKind::Interface, "Shape"), "{symbols:?}");
+        assert!(has(NodeKind::Method, "Shape::area"));
+        assert!(has(NodeKind::Class, "Base"));
+        assert!(has(NodeKind::Struct, "Point"));
+        assert!(has(NodeKind::Enum, "Kind"));
+        assert!(has(NodeKind::TypeAlias, "Pair"));
+        assert!(has(NodeKind::Class, "Circle"));
+        assert!(has(NodeKind::Method, "Circle::init"));
+        assert!(has(NodeKind::Method, "Circle::deinit"));
+        assert!(has(NodeKind::Function, "Circle::area"));
+        // An extension's members are its type's.
+        assert!(has(NodeKind::Function, "Circle::more"));
+        assert!(has(NodeKind::Function, "top"));
+        // Properties aren't symbols: not `x`, nor the local `let x`.
+        assert!(
+            !symbols.iter().any(|(_, n)| n.ends_with("x")),
+            "{symbols:?}"
+        );
+        assert!(result.nodes.iter().all(|n| n.language == Language::Swift));
+    }
+
+    #[test]
+    fn test_extract_swift_calls() {
+        let result = Extractor::new().extract_file("Shapes.swift", SWIFT);
+        assert_eq!(
+            swift_calls(&result, "Circle::area"),
+            [
+                "compute", "bar", "b", "map", "y", "Point", "Array", "helper"
+            ]
+        );
+        assert_eq!(swift_calls(&result, "Circle::init"), ["setup"]);
+        assert_eq!(swift_calls(&result, "Circle::deinit"), ["teardown"]);
+        assert_eq!(swift_calls(&result, "Circle::more"), ["top"]);
+        assert_eq!(swift_calls(&result, "top"), ["area", "Circle"]);
+    }
+
+    #[test]
+    fn test_inheritance_swift_superclass_and_protocols() {
+        let result = Extractor::new().extract_file("Shapes.swift", SWIFT);
+        let circle = result
+            .nodes
+            .iter()
+            .find(|n| n.name == "Circle" && n.qualified_name.as_deref() == Some("Circle"))
+            .unwrap()
+            .id;
+        let mut supers: Vec<_> = result
+            .unresolved_refs
+            .iter()
+            .filter(|r| r.source_node_id == circle && r.kind == EdgeKind::Extends)
+            .map(|r| r.reference_name.as_str())
+            .collect();
+        supers.sort();
+        assert_eq!(supers, ["Base", "Shape"]);
     }
 
     #[test]

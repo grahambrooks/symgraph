@@ -1068,6 +1068,38 @@ fn test_shell_scripts_call_across_files_by_shebang() {
     assert_eq!(callers[0].language, Language::Bash);
 }
 
+/// Swift is in the default index, calls resolve across files, and SwiftPM's
+/// `.build` (dependency checkouts, build output) stays out of it.
+#[test]
+fn test_swift_calls_across_files_without_dot_build() {
+    let dir = tempfile::tempdir().unwrap();
+    for (path, text) in [
+        (
+            "Sources/App/Circle.swift",
+            "struct Circle {\n    func area() -> Double { square(2) }\n}\n",
+        ),
+        (
+            "Sources/App/Math.swift",
+            "func square(_ x: Double) -> Double { x * x }\n",
+        ),
+        (
+            ".build/checkouts/dep/Dep.swift",
+            "func useSquare() { square(1) }\n",
+        ),
+    ] {
+        let path = dir.path().join(path);
+        fs::create_dir_all(path.parent().unwrap()).unwrap();
+        fs::write(path, text).unwrap();
+    }
+    let (db, files) = index_shell_project(&dir, IndexConfig::default());
+    assert_eq!(files, 2);
+    let callers = Graph::new(&db).find_callers("square", 10).unwrap();
+    let names: Vec<_> = callers.iter().map(|c| c.name.as_str()).collect();
+    assert!(names.contains(&"area"), "{callers:?}");
+    assert!(!names.contains(&"useSquare"), "{callers:?}");
+    assert!(callers.iter().all(|c| c.language == Language::Swift));
+}
+
 #[test]
 fn test_shebang_detection_follows_the_config() {
     let dir = shell_project();

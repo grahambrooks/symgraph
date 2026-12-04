@@ -40,7 +40,7 @@ Quick reference for AI agents working in this Rust MCP server repository.
 **Database**: `index.db` (location resolved in `src/cli/db_utils.rs`: `--db` / `SYMGRAPH_DB`, then the `SYMGRAPH_STORAGE` strategy (`git` / `cache` / `local`), else auto: an existing `.symgraph/` for back-compat, then `<git-common-dir>/symgraph/` in a git repo or an OS cache dir outside one) with tables: `files`, `nodes`, `edges`, `unresolved_refs`
 Indexes on: `nodes(name)`, `edges(source_id)`, `edges(target_id)`, `files(path)`
 
-**Languages**: Rust, TypeScript/JavaScript, Python, Go, Java, C, C++
+**Languages**: Rust, TypeScript/JavaScript, Python, Go, Java, C, C++, C#, Kotlin, Scala, Groovy, Ruby, Swift, shell
 Add new: Edit `src/extraction/languages.rs`
 
 **MCP Tools**:
