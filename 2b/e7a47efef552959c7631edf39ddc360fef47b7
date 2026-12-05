@@ -1,0 +1,29 @@
+Makefile
+  s_f02bc094e82039::t_64b74cce4087ee 48-51,55
+build.rs
+  s_f02bc094e82039::t_96d5acf842e525 1-60
+src/cli/agent.rs
+  s_f02bc094e82039::t_d5c013465f7f7f 717-735,739,741,971-976
+src/main.rs
+  s_f02bc094e82039::t_bc6a74b44d5a6f 756
+CHANGELOG.md
+  s_f02bc094e82039::t_cb9b0334c5745e 31-38
+src/lib.rs
+  s_f02bc094e82039::t_f2f96b12645707 53-64,815-832
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "2be7a47efef552959c7631edf39ddc360fef47b7",
+  "prompts": {},
+  "sessions": {
+    "s_f02bc094e82039": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "98fd98aa-ee05-4f0a-8348-a4e0b921e8f8",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
