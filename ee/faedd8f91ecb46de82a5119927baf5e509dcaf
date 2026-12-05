@@ -1,0 +1,29 @@
+src/main.rs
+  s_f02bc094e82039::t_5ccece319150d5 204-219,221,248,299,479,541,551,764
+CHANGELOG.md
+  s_f02bc094e82039::t_1dd0c1c8cd4a8e 14-20
+README.md
+  s_f02bc094e82039::t_b3aa06688b7b38 467-508
+src/lib.rs
+  s_f02bc094e82039::t_53e5c493047e15 42
+src/mcp/mod.rs
+  s_f02bc094e82039::t_c376d51ac9ef20 501-531
+src/telemetry.rs
+  s_f02bc094e82039::t_bf0e96c7bcc186 1-877
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "eefaedd8f91ecb46de82a5119927baf5e509dcaf",
+  "prompts": {},
+  "sessions": {
+    "s_f02bc094e82039": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "98fd98aa-ee05-4f0a-8348-a4e0b921e8f8",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
