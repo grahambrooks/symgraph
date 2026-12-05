@@ -1,0 +1,19 @@
+deny.toml
+  s_e0efeed7c84d46::t_01d5e64e7ede03 13-17
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "4a2cb46ca13119909cc5f188c3bcdada94a21003",
+  "prompts": {},
+  "sessions": {
+    "s_e0efeed7c84d46": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "77ed1143-bad6-4fbf-b4dc-e90e0a22954f",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
