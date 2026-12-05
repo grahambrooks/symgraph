@@ -1,0 +1,37 @@
+AGENTS.md
+  s_6a7400f05901ed::t_80b17491a43bcb 43
+CHANGELOG.md
+  s_6a7400f05901ed::t_26d159e294178d 31-40
+Cargo.lock
+  s_6a7400f05901ed::t_f8d34e11e94c42 1707,2143-2152
+Cargo.toml
+  s_6a7400f05901ed::t_5b1e42a53ddf04 62
+README.md
+  s_6a7400f05901ed::t_c1c6c423a4f5bb 17
+src/db/schema.rs
+  s_6a7400f05901ed::t_b0a94fe86b6691 140-143
+src/extraction/languages.rs
+  s_6a7400f05901ed::t_5af5a754482f2d 168,195,531-567
+src/extraction/mod.rs
+  s_6a7400f05901ed::t_d2d039ccb1d77f 221-225,296-332,334-338,761-777,2124-2233
+src/lib.rs
+  s_6a7400f05901ed::t_13eb5e83ec2aee 274,283-284
+tests/integration_test.rs
+  s_6a7400f05901ed::t_235a234cc37564 1071-1102
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ef0b2a8afabc7473f935ed82af5f6c2c47afd1a8",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
