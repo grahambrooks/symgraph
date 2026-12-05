@@ -1,0 +1,21 @@
+scripts/doc_refs_precision.labels.json
+  s_f02bc094e82039::t_4b209a83899f68 1-1878
+scripts/doc_refs_precision.py
+  s_f02bc094e82039::t_4ab6c52f73b474 1-538
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "c28639e5b98a6824239550d041efe0202f35e179",
+  "prompts": {},
+  "sessions": {
+    "s_f02bc094e82039": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "98fd98aa-ee05-4f0a-8348-a4e0b921e8f8",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
