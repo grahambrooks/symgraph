@@ -1,0 +1,23 @@
+src/cli/export.rs
+  s_6a7400f05901ed::t_eaac8f5d3526e3 190
+src/git.rs
+  s_6a7400f05901ed::t_4491c0a1084faa 27-52,79,140-152
+tests/cli_parity_test.rs
+  s_6a7400f05901ed::t_1bfc378fc35f8f 45-47
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "5beb942569e8b5b2395f961c640cd217744c8b39",
+  "prompts": {},
+  "sessions": {
+    "s_6a7400f05901ed": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "4accddb7-3a70-41f9-a455-cfbc9532a65c",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
