@@ -1,0 +1,21 @@
+Makefile
+  s_f02bc094e82039::t_810704c283a709 48-64
+README.md
+  s_f02bc094e82039::t_223ab58deb0300 632
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "665ebc77049286b45cfd19e6f69d3ac2f99e89fb",
+  "prompts": {},
+  "sessions": {
+    "s_f02bc094e82039": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "98fd98aa-ee05-4f0a-8348-a4e0b921e8f8",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
