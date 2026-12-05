@@ -1,0 +1,33 @@
+.claude/skills/symgraph/SKILL.md
+  s_f02bc094e82039::t_76cd746b6b3170 53-61
+src/cli/agent.rs
+  s_f02bc094e82039::t_cccc99f4fe71f2 1-1141
+src/main.rs
+  s_f02bc094e82039::t_3019e1dd5d20fe 123,590-597
+CHANGELOG.md
+  s_f02bc094e82039::t_0df01248d22259 41-56
+Cargo.lock
+  s_f02bc094e82039::t_d5bd2357cae9e8 1590-1598,1685,1690,1884-1896,2362-2364
+Cargo.toml
+  s_f02bc094e82039::t_3faf6bac5a8cee 70-71,82-83
+README.md
+  s_f02bc094e82039::t_8c491066c864b1 333-370,507
+src/cli/mod.rs
+  s_f02bc094e82039::t_950e09d8938da3 9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "74327028dd9901f51682de5e9717fd9f9a0e8a42",
+  "prompts": {},
+  "sessions": {
+    "s_f02bc094e82039": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "98fd98aa-ee05-4f0a-8348-a4e0b921e8f8",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
