@@ -1,0 +1,23 @@
+.claude/skills/symgraph/SKILL.md
+  s_f02bc094e82039::t_a654c43360ea8f 108-111,119,122-127
+src/cli/agent.rs
+  s_f02bc094e82039::t_6d99855b94160b 160-162
+AGENTS.md
+  s_f02bc094e82039::t_1c4d3afa8cc8cc 60-65
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "689b3a7048dafe4481d70d15c42d0eaaca763a3d",
+  "prompts": {},
+  "sessions": {
+    "s_f02bc094e82039": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "98fd98aa-ee05-4f0a-8348-a4e0b921e8f8",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
