@@ -1,0 +1,23 @@
+src/extraction/rust.rs
+  s_f02bc094e82039::t_18f9f8d703f3eb 42,204-214,227-229,243,252-255,261-269,308-313,556-589
+src/db/schema.rs
+  s_f02bc094e82039::t_694cebcedf3016 136-140
+src/extraction/mod.rs
+  s_f02bc094e82039::t_9f16707c48f55e 245,459-490,798-809,811-812,818-820,1378-1406
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "9a7d6f210ebe194ec2cf693cc5cf3d723c9ddad2",
+  "prompts": {},
+  "sessions": {
+    "s_f02bc094e82039": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "98fd98aa-ee05-4f0a-8348-a4e0b921e8f8",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
