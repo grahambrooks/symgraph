@@ -1,0 +1,25 @@
+deny.toml
+  s_e0efeed7c84d46::t_1157f2989ec95b 13-18
+Cargo.lock
+  s_e0efeed7c84d46::t_3030c3bc1a2dce 148,150,164,166,176,178,242,244,261,263,484,486,617,619,983,985,1053,1055,1119,1121,1131,1133,1142,1144,1148,1150,1163,1178-1179,1185,1187,1207,1209,1418,1420,1587-1592,1648,1650,1672,1674,1810,1812,1940-1945,1952-1960,1975,1977,1998,2000,2183,2185,2192,2194
+Cargo.toml
+  s_e0efeed7c84d46::t_6cfd3c30b4116b 9,28,52,60,71
+rust-toolchain.toml
+  s_e0efeed7c84d46::t_b879d6bb0194a3 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "0a3bf01fb17d233752dea5502b2734f9ad0594dc",
+  "prompts": {},
+  "sessions": {
+    "s_e0efeed7c84d46": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "77ed1143-bad6-4fbf-b4dc-e90e0a22954f",
+        "model": "unknown"
+      },
+      "human_author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
