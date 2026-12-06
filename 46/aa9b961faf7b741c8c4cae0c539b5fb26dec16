@@ -1,0 +1,14 @@
+Cargo.lock
+  h_37b3b27dede911 177,179,271,273,278,491,493,936,938,1190,1391,1393,1510,1512,1583,1585,1735,1737
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "46aa9b961faf7b741c8c4cae0c539b5fb26dec16",
+  "prompts": {},
+  "humans": {
+    "h_37b3b27dede911": {
+      "author": "Graham Brooks <graham@grahambrooks.com>"
+    }
+  }
+}
