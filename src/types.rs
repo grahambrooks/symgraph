@@ -293,6 +293,9 @@ pub enum Language {
     /// POSIX shell scripts: sh, bash, zsh and ksh, all read with the bash
     /// grammar.
     Bash,
+    /// Emacs Lisp.
+    Elisp,
+    CommonLisp,
     Unknown,
 }
 
@@ -317,6 +320,8 @@ impl Language {
             "scala" | "sc" => Language::Scala,
             "groovy" => Language::Groovy,
             "sh" | "bash" | "zsh" | "ksh" => Language::Bash,
+            "el" => Language::Elisp,
+            "lisp" | "lsp" | "cl" | "asd" => Language::CommonLisp,
             _ => Language::Unknown,
         }
     }
@@ -341,6 +346,8 @@ impl Language {
             "scala" => Language::Scala,
             "groovy" => Language::Groovy,
             "bash" | "shell" | "sh" => Language::Bash,
+            "elisp" => Language::Elisp,
+            "commonlisp" => Language::CommonLisp,
             _ => Language::Unknown,
         }
     }
@@ -365,6 +372,8 @@ impl Language {
             Language::Scala => "scala",
             Language::Groovy => "groovy",
             Language::Bash => "bash",
+            Language::Elisp => "elisp",
+            Language::CommonLisp => "commonlisp",
             Language::Unknown => "unknown",
         }
     }
@@ -386,6 +395,8 @@ impl Language {
             "python" | "pypy" => Language::Python,
             "node" | "nodejs" => Language::JavaScript,
             "ruby" => Language::Ruby,
+            "emacs" => Language::Elisp,
+            "sbcl" | "ecl" | "clisp" => Language::CommonLisp,
             _ => Language::Unknown,
         }
     }
@@ -412,6 +423,8 @@ impl Language {
             Language::Scala => "scala",
             Language::Groovy => "groovy",
             Language::Bash => "sh",
+            Language::Elisp => "el",
+            Language::CommonLisp => "lisp",
             Language::Unknown => return None,
         })
     }

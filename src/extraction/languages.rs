@@ -1,6 +1,7 @@
 //! Language-specific configurations for tree-sitter extraction.
 //!
-//! Rust is not here: it is read by rust-analyzer's parser (`super::rust`).
+//! Rust is not here: it is read by rust-analyzer's parser (`super::rust`). Nor
+//! are Emacs Lisp and Common Lisp, which have their own reader (`super::lisp`).
 
 use tree_sitter::Language as TsLanguage;
 
@@ -170,10 +171,13 @@ pub fn get_language(lang: Language) -> Option<TsLanguage> {
     }
 }
 
-/// Whether symgraph can parse `lang`: with rust-analyzer's parser for Rust,
-/// else a tree-sitter grammar.
+/// Whether symgraph can parse `lang`: with rust-analyzer's parser for Rust, its
+/// own reader for the Lisps, else a tree-sitter grammar.
 pub fn has_grammar(lang: Language) -> bool {
-    lang == Language::Rust || get_language(lang).is_some()
+    matches!(
+        lang,
+        Language::Rust | Language::Elisp | Language::CommonLisp
+    ) || get_language(lang).is_some()
 }
 
 /// Get the language configuration for a given Language

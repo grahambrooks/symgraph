@@ -276,6 +276,9 @@ impl Default for IndexConfig {
                 "bash".to_string(),
                 "zsh".to_string(),
                 "ksh".to_string(),
+                "el".to_string(),
+                "lisp".to_string(),
+                "asd".to_string(),
             ],
             exclude_dirs: vec![
                 "node_modules".to_string(),

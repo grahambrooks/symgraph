@@ -140,7 +140,9 @@ pub const SCHEMA_VERSION: u32 = 1;
 /// - v7: Swift is extracted (tree-sitter-swift). Indexes built before this
 ///   list `.swift` files with no symbols, and nothing re-reads them until
 ///   they change.
-pub const EXTRACTOR_VERSION: u32 = 7;
+/// - v8: Emacs Lisp and Common Lisp are extracted. As with v7, indexes built
+///   before this list their files with no symbols.
+pub const EXTRACTOR_VERSION: u32 = 8;
 
 /// Additive schema migrations applied after CREATE TABLE IF NOT EXISTS.
 ///

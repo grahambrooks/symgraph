@@ -201,7 +201,8 @@ fn with_hint(base_sql: &str, mut args: Vec<String>, hint: &SymbolHint) -> (Strin
 /// `::`, `.` and `#` all separate (`Database::health`, `pkg.Func`,
 /// `Class#method`); a trailing `()` is dropped, and so is a leading `crate`,
 /// `self` or `super`, which name the current crate or module rather than a
-/// segment of the path. Every segment must be an identifier, so an expression
+/// segment of the path. Every segment must be an identifier (Lisp's allow
+/// `-`, `*`, `%` and the like), so an expression
 /// or a file path (`src/main.rs`) is not a qualified path. At least two must
 /// remain. Only names that match no symbol exactly get this far, so a file
 /// node's own name (`Cargo.toml`) still resolves as itself.
@@ -219,9 +220,9 @@ fn qualified_path(name: &str) -> Option<Vec<String>> {
     let is_identifier = |s: &String| {
         s.chars()
             .next()
-            .is_some_and(|c| c.is_alphabetic() || c == '_')
+            .is_some_and(|c| c.is_alphabetic() || "_*+%".contains(c))
             && s.chars()
-                .all(|c| c.is_alphanumeric() || c == '_' || c == '$')
+                .all(|c| c.is_alphanumeric() || "_$-*+%!?<>=".contains(c))
     };
     (segments.len() >= 2 && segments.iter().all(is_identifier)).then_some(segments)
 }
@@ -2927,6 +2928,10 @@ mod tests {
         assert_eq!(path("A::b").as_deref(), Some("A/b"));
         assert_eq!(path("super::A::b()").as_deref(), Some("A/b"));
         assert_eq!(path("pkg.Func").as_deref(), Some("pkg/Func"));
+        assert_eq!(
+            path("my-app::draw-shape").as_deref(),
+            Some("my-app/draw-shape")
+        );
         assert_eq!(path("plain"), None);
         assert_eq!(path("crate::b"), None); // one segment once `crate` goes
         assert_eq!(path("src/main.rs"), None);
