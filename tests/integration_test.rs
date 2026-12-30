@@ -1100,6 +1100,43 @@ fn test_swift_calls_across_files_without_dot_build() {
     assert!(callers.iter().all(|c| c.language == Language::Swift));
 }
 
+/// Both Lisps are in the default index and calls resolve across files: by
+/// name in Emacs Lisp, whatever the case or package prefix in Common Lisp.
+#[test]
+fn test_lisp_calls_across_files() {
+    let dir = tempfile::tempdir().unwrap();
+    for (path, text) in [
+        ("app-util.el", "(defun app-util-size (x) (length x))\n"),
+        (
+            "app.el",
+            "(require 'app-util)\n(defun app-run (x) (when x (app-util-size x)))\n",
+        ),
+        (
+            "src/shape.lisp",
+            "(in-package :shapes)\n(defun area (side) (* side side))\n",
+        ),
+        (
+            "src/main.lisp",
+            "(in-package :main)\n(defun report () (print (SHAPES:AREA 2)))\n",
+        ),
+    ] {
+        let path = dir.path().join(path);
+        fs::create_dir_all(path.parent().unwrap()).unwrap();
+        fs::write(path, text).unwrap();
+    }
+    let (db, files) = index_shell_project(&dir, IndexConfig::default());
+    assert_eq!(files, 4);
+    for (callee, caller, language) in [
+        ("app-util-size", "app-run", Language::Elisp),
+        ("area", "report", Language::CommonLisp),
+    ] {
+        let callers = Graph::new(&db).find_callers(callee, 10).unwrap();
+        assert_eq!(callers.len(), 1, "{callers:?}");
+        assert_eq!(callers[0].name, caller);
+        assert_eq!(callers[0].language, language);
+    }
+}
+
 #[test]
 fn test_shebang_detection_follows_the_config() {
     let dir = shell_project();

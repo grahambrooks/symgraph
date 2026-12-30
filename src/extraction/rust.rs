@@ -21,7 +21,7 @@ use ra_ap_syntax::{
 };
 
 use super::{
-    FILE_NODE_ID, FileStart, callee_name_from_text, clean_docstring, has_test_marker,
+    FILE_NODE_ID, FileStart, LineIndex, callee_name_from_text, clean_docstring, has_test_marker,
     import_target, push_unresolved, qualified_name, signature_of, test_name_heuristic,
     type_base_name, visibility_from_first_line,
 };
@@ -103,24 +103,6 @@ fn syntax_errors(parse: &Parse<SourceFile>) -> Vec<usize> {
             .map(|n| usize::from(n.text_range().start())),
     );
     offsets
-}
-
-/// Byte offsets as the 0-based row and byte column spans are given in.
-struct LineIndex {
-    starts: Vec<usize>,
-}
-
-impl LineIndex {
-    fn new(text: &str) -> Self {
-        let mut starts = vec![0];
-        starts.extend(text.match_indices('\n').map(|(i, _)| i + 1));
-        Self { starts }
-    }
-
-    fn position(&self, offset: usize) -> (u32, u32) {
-        let row = self.starts.partition_point(|&s| s <= offset) - 1;
-        (row as u32, (offset - self.starts[row]) as u32)
-    }
 }
 
 /// The symbol a node declares, if it is one symgraph indexes, and its name.

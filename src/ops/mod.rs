@@ -337,7 +337,7 @@ fn leading_docs_start(lines: &[&str], start: usize) -> usize {
     let mut first = start;
     while first > 0 {
         let t = lines[first - 1].trim_start();
-        let is_doc = ["//", "/*", "*", "#[", "#![", "@", "# "]
+        let is_doc = ["//", "/*", "*", "#[", "#![", "@", "# ", ";"]
             .iter()
             .any(|p| t.starts_with(p));
         if !is_doc || t.starts_with("//!") {

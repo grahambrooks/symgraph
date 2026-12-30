@@ -28,6 +28,16 @@ fetching a declaration through `definition` cost 64% more than the `grep -n` +
 
 ### Added
 
+- **Emacs Lisp and Common Lisp**, read by a small S-expression reader rather
+  than a grammar: tree-sitter-commonlisp reported errors in 408 of 3,449
+  files (SBCL and a set of libraries). Functions, macros, methods, classes,
+  structures with their accessors, variables, packages and systems are
+  symbols, and so is what a project's own top-level `(def… name …)` macros
+  define. Common Lisp names are matched in lower case without their package.
+  Macros are not expanded, so a list in a macro's arguments reads as a call.
+  `.el`, `.lisp` and `.asd` join the default extensions. The extractor
+  version is 8, so existing indexes rebuild once.
+
 - **Swift** (tree-sitter-swift, MIT): structs, classes, enums, actors,
   protocols, extensions, functions, `init`/`deinit`/`subscript`, type
   aliases, imports, inheritance, and calls (`f()`, `self.f()`, `a?.f()`,

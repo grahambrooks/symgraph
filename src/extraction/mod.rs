@@ -4,13 +4,14 @@
 //! - Symbols (functions, classes, methods, etc.)
 //! - Relationships (calls, contains, imports, etc.)
 //!
-//! Rust is read by rust-analyzer's parser (`rust`); every other language by
-//! tree-sitter, through the per-language tables in `languages`. The text
+//! Rust is read by rust-analyzer's parser (`rust`), Emacs Lisp and Common Lisp
+//! by a reader of their own (`lisp`); every other language by tree-sitter, through the per-language tables in `languages`. The text
 //! rules both share — signatures, visibility, imports, docstrings, how a
-//! reference is recorded — are the free functions below, so the two paths
+//! reference is recorded — are the free functions below, so the paths
 //! cannot drift apart on them.
 
 pub(crate) mod languages;
+mod lisp;
 pub mod manifest;
 mod rust;
 
@@ -80,6 +81,9 @@ impl Extractor {
 
         if language == Language::Rust {
             return rust::extract(path, content);
+        }
+        if matches!(language, Language::Elisp | Language::CommonLisp) {
+            return lisp::extract(path, content, language);
         }
         self.extract_tree_sitter(path, content, language)
     }
@@ -856,6 +860,24 @@ impl FileStart {
     }
 }
 
+/// Byte offsets as the 0-based row and byte column spans are given in.
+struct LineIndex {
+    starts: Vec<usize>,
+}
+
+impl LineIndex {
+    fn new(text: &str) -> Self {
+        let mut starts = vec![0];
+        starts.extend(text.match_indices('\n').map(|(i, _)| i + 1));
+        Self { starts }
+    }
+
+    fn position(&self, offset: usize) -> (u32, u32) {
+        let row = self.starts.partition_point(|&s| s <= offset) - 1;
+        (row as u32, (offset - self.starts[row]) as u32)
+    }
+}
+
 /// A symbol's name qualified by the symbols enclosing it (`stack`, outermost
 /// first; the file is left out): `outer::inner::name`.
 ///
@@ -1068,6 +1090,9 @@ fn is_test_path(file_path: &str) -> bool {
         || p.ends_with(".spec.js")
         || p.ends_with("_spec.rb")
         || p.ends_with("_test.rb")
+        || ["-test.el", "-tests.el", "-test.lisp", "-tests.lisp"]
+            .iter()
+            .any(|suffix| p.ends_with(suffix))
 }
 
 /// A first line longer than this marks a file as minified, hence generated.
@@ -1085,6 +1110,7 @@ fn is_generated_path(file_path: &str) -> bool {
         || p.ends_with("_pb2.py")
         || p.ends_with(".g.dart")
         || p.ends_with(".freezed.dart")
+        || p.ends_with("-autoloads.el")
         // Minified or bundled JavaScript: vendored, not written here.
         || p.ends_with(".min.js")
         || p.ends_with(".min.mjs")
